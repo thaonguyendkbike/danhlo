@@ -92,6 +92,7 @@ const state = {
   historyFilter: '',
   lastLivePrizesCount: 0,
 };
+window.state = state;
 
 // DOM Cache
 const dom = {};
@@ -113,22 +114,6 @@ function cacheDOM() {
   dom.themeToggleBtn = document.getElementById('theme-toggle-btn');
   dom.soundToggleBtn = document.getElementById('sound-toggle-btn');
   dom.confettiCanvas = document.getElementById('confetti-canvas');
-
-  // Simulator Controls
-  dom.btnStartSim = document.getElementById('btn-start-sim');
-  dom.btnStopSim = document.getElementById('btn-stop-sim');
-  dom.btnResetSim = document.getElementById('btn-reset-sim');
-  dom.simStageText = document.getElementById('sim-stage-text');
-  dom.simCage = document.getElementById('sim-cage');
-  dom.simCageLabel = document.getElementById('sim-cage-label');
-  dom.simBallsRow = document.getElementById('sim-balls-row');
-  dom.simProgressFill = document.getElementById('sim-progress-fill');
-  dom.simPrizeCounter = document.getElementById('sim-prize-counter');
-  dom.simCurrentPrizeName = document.getElementById('sim-current-prize-name');
-  dom.simSpecialDigits = document.getElementById('sim-special-digits');
-  dom.simBoardTable = document.getElementById('sim-board-table');
-  dom.simLotoTableBody = document.getElementById('sim-loto-table-body');
-  dom.simSummaryBox = document.getElementById('sim-summary-box');
   dom.btnSyncHeader = document.getElementById('btn-sync-header');
   dom.syncIconSpin = document.getElementById('sync-icon-spin');
 
@@ -138,7 +123,7 @@ function cacheDOM() {
   dom.btnNextDay = document.getElementById('btn-next-day');
   dom.boardDateLabel = document.getElementById('board-date-label');
   dom.quickSearchInput = document.getElementById('quick-search-input');
-  dom.searchAlert = document.getElementById('search-alert');
+  dom.quickSearchBtn = document.getElementById('quick-search-btn');
 
   // Board
   dom.liveStatusBanner = document.getElementById('live-status-banner');
@@ -277,7 +262,10 @@ function onDataLoaded() {
   renderCurrentRecord();
   renderStatistics();
   renderHistoryTable();
-  initSimulator();
+  updateEntryGatewayMeta();
+  if (window.XSMBPredictor) {
+    window.XSMBPredictor.render();
+  }
   if (window.betNotesManager) {
     window.betNotesManager.render();
   }
@@ -386,6 +374,11 @@ function renderCurrentRecord() {
 
   // Check pairs & double loto for today
   renderDailyPairs(rec);
+
+  // Sync Top-2 Predictor with selected date
+  if (window.XSMBPredictor) {
+    window.XSMBPredictor.render();
+  }
 }
 
 function renderPrizeRow(container, numbers, expectedCount, digits, cssClass, prizeKey, activeSlot) {
@@ -510,80 +503,28 @@ function renderDailyPairs(rec) {
 }
 
 /* ===================================================================
-   Interactive Highlight & Search
+   Historical Number Lookup (Replaces Old In-Board Highlight)
    =================================================================== */
 
-function highlightLotoNumber(num) {
+function inspectLotoNumber(num) {
   if (!num) return;
-  const clean = num.trim().padStart(2, '0').slice(-2);
-
-  // Play sound
-  window.soundEngine.playTick();
-
-  // Highlight all matching elements
-  const allLotteryNums = document.querySelectorAll('.lottery-num');
-  let matchCount = 0;
-  const matchPrizes = [];
-
-  allLotteryNums.forEach(el => {
-    const loto = el.getAttribute('data-loto');
-    if (loto === clean) {
-      el.classList.add('highlighted');
-      matchCount++;
-      const parentRow = el.closest('.board-row');
-      if (parentRow) {
-        const prizeName = parentRow.querySelector('.prize-name-col')?.textContent.trim();
-        if (prizeName && !matchPrizes.includes(prizeName)) {
-          matchPrizes.push(prizeName);
-        }
-      }
-    } else {
-      el.classList.remove('highlighted');
-    }
-  });
-
-  // Highlight loto pills
-  document.querySelectorAll('.loto-pill').forEach(el => {
-    if (el.getAttribute('data-num') === clean) {
-      el.style.borderColor = 'var(--gold-400)';
-      el.style.transform = 'scale(1.15)';
-    } else {
-      el.style.borderColor = '';
-      el.style.transform = '';
-    }
-  });
-
-  // Show Alert
-  if (dom.searchAlert) {
-    if (matchCount > 0) {
-      dom.searchAlert.style.display = 'flex';
-      dom.searchAlert.style.background = 'rgba(16, 185, 129, 0.15)';
-      dom.searchAlert.style.borderColor = 'rgba(16, 185, 129, 0.4)';
-      dom.searchAlert.style.color = 'var(--emerald-400)';
-      dom.searchAlert.innerHTML = `
-        <div>🎯 Số <strong>${clean}</strong> về <strong>${matchCount} nháy</strong> tại: ${matchPrizes.join(', ')}</div>
-        <button onclick="clearHighlight()" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:700">✕ Đóng</button>
-      `;
-    } else {
-      dom.searchAlert.style.display = 'flex';
-      dom.searchAlert.style.background = 'rgba(239, 68, 68, 0.12)';
-      dom.searchAlert.style.borderColor = 'rgba(239, 68, 68, 0.3)';
-      dom.searchAlert.style.color = 'var(--ruby-400)';
-      dom.searchAlert.innerHTML = `
-        <div>❌ Số <strong>${clean}</strong> không xuất hiện trong kỳ quay này.</div>
-        <button onclick="clearHighlight()" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:700">✕ Đóng</button>
-      `;
-    }
+  const digits = String(num).replace(/\D/g, '');
+  if (!digits) return;
+  const clean = digits.padStart(2, '0').slice(-2);
+  if (window.LotoInspector && typeof window.LotoInspector.open === 'function') {
+    window.LotoInspector.open(clean);
   }
 }
 
+// Keep function alias for any existing onclick handlers, opening historical profile instead of highlighting
+function highlightLotoNumber(num) {
+  inspectLotoNumber(num);
+}
+
 function clearHighlight() {
-  document.querySelectorAll('.lottery-num').forEach(el => el.classList.remove('highlighted'));
-  document.querySelectorAll('.loto-pill').forEach(el => {
-    el.style.borderColor = '';
-    el.style.transform = '';
-  });
-  if (dom.searchAlert) dom.searchAlert.style.display = 'none';
+  if (window.LotoInspector && typeof window.LotoInspector.close === 'function') {
+    window.LotoInspector.close();
+  }
   if (dom.quickSearchInput) dom.quickSearchInput.value = '';
 }
 
@@ -838,7 +779,7 @@ function renderHistoryCard(rec, filterVal) {
       </div>
 
       <div class="history-card-footer">
-        <span class="history-card-hint">Chạm số lô để soi cầu</span>
+        <span class="history-card-hint">Chạm số lô để xem hồ sơ lịch sử</span>
         <button class="history-card-copy-btn" onclick="copySingleDateResult('${rec.date}')" title="Sao chép kết quả ngày này">📋 Sao chép</button>
       </div>
     </div>
@@ -880,10 +821,48 @@ function jumpToDate(dateStr) {
    Tab Navigation & UI Helpers
    =================================================================== */
 
+function enterAppTab(tabId) {
+  document.body.classList.remove('entry-mode');
+  switchTab(tabId || 'board');
+}
+
+function showEntryScreen() {
+  document.body.classList.add('entry-mode');
+  if (window.soundEngine) window.soundEngine.playTick();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateEntryGatewayMeta() {
+  const latestRec = state.records && state.records.length > 0 ? state.records[0] : null;
+  const metaEl = document.getElementById('entry-latest-meta');
+  const boardBadge = document.getElementById('entry-board-badge');
+  if (!latestRec) return;
+  const dStr = formatDateVN(latestRec.date);
+  if (metaEl) {
+    metaEl.innerHTML = `Dữ liệu mới nhất: <strong>Kỳ ${dStr}</strong> (ĐB: <strong>${latestRec.special || '-----'}</strong>) • Đã sẵn sàng ${state.records.length.toLocaleString('vi-VN')} kỳ quay`;
+  }
+  if (boardBadge) {
+    boardBadge.textContent = `Mới nhất: ${dStr}`;
+  }
+}
+
+window.enterAppTab = enterAppTab;
+window.showEntryScreen = showEntryScreen;
+
 function switchTab(tabId) {
+  if (document.body.classList.contains('entry-mode')) {
+    document.body.classList.remove('entry-mode');
+  }
   state.activeTab = tabId;
   document.querySelectorAll('.nav-tab-btn, .mobile-nav-item').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+    const isSelected = btn.getAttribute('data-tab') === tabId;
+    btn.classList.toggle('active', isSelected);
+    if (btn.classList.contains('nav-tab-btn')) {
+      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      if (isSelected && btn.scrollIntoView) {
+        btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
   });
 
   document.querySelectorAll('.tab-content-panel').forEach(panel => {
@@ -895,6 +874,10 @@ function switchTab(tabId) {
 
   if (tabId === 'notes' && window.betNotesManager) {
     window.betNotesManager.render();
+  }
+  if (tabId === 'predict' && window.XSMBPredictor) {
+    window.XSMBPredictor.render();
+    window.XSMBPredictor.renderBacktest(false);
   }
 }
 
@@ -986,6 +969,21 @@ function bindEvents() {
     });
   }
 
+  // Entry Gateway 4 choice cards & Logo return to entry screen
+  document.querySelectorAll('.entry-choice-card[data-enter-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      enterAppTab(btn.getAttribute('data-enter-tab'));
+    });
+  });
+
+  const brandLink = document.getElementById('brand-link');
+  if (brandLink) {
+    brandLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showEntryScreen();
+    });
+  }
+
   // Navigation tabs
   document.querySelectorAll('.nav-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1038,14 +1036,33 @@ function bindEvents() {
     });
   });
 
-  // Quick search
+  // Quick historical loto lookup (replaces old highlight on current board)
   if (dom.quickSearchInput) {
     dom.quickSearchInput.addEventListener('input', e => {
-      const val = e.target.value.trim();
-      if (val.length === 2) {
-        highlightLotoNumber(val);
-      } else if (val.length === 0) {
-        clearHighlight();
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 2);
+      e.target.value = digits;
+      if (digits.length === 2) {
+        inspectLotoNumber(digits);
+      }
+    });
+    dom.quickSearchInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const digits = e.target.value.replace(/\D/g, '');
+        if (digits.length > 0) {
+          inspectLotoNumber(digits);
+        }
+      }
+    });
+  }
+
+  if (dom.quickSearchBtn) {
+    dom.quickSearchBtn.addEventListener('click', () => {
+      const digits = (dom.quickSearchInput ? dom.quickSearchInput.value : '').replace(/\D/g, '');
+      if (digits.length > 0) {
+        inspectLotoNumber(digits);
+      } else if (dom.quickSearchInput) {
+        dom.quickSearchInput.focus();
       }
     });
   }
@@ -1070,17 +1087,6 @@ function bindEvents() {
   }
 
 
-
-  // Simulator Controls
-  if (dom.btnStartSim) dom.btnStartSim.addEventListener('click', startSimulator);
-  if (dom.btnStopSim) dom.btnStopSim.addEventListener('click', stopSimulator);
-  if (dom.btnResetSim) dom.btnResetSim.addEventListener('click', resetSimulatorUI);
-
-  document.querySelectorAll('.sim-speed-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      setSimSpeed(btn.getAttribute('data-speed'));
-    });
-  });
 
   // Sync Button
   if (dom.btnSyncHeader) {
@@ -1146,415 +1152,6 @@ function bindEvents() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
-  }
-}
-
-/* ===================================================================
-   XSMB VIP DRAW SIMULATOR ENGINE (QUAY MÔ PHỎNG XSMB CHUẨN)
-   Thứ tự quay thưởng chuẩn:
-   Giải Nhất ➔ Giải Nhì ➔ Giải Ba ➔ Giải Tư ➔ Giải Năm ➔ Giải Sáu ➔ Giải Bảy ➔ Giải Đặc Biệt
-   =================================================================== */
-
-// Định nghĩa chuẩn thứ tự 27 lượt quay mở thưởng XSMB (G1 -> G7 -> GĐB)
-const SIM_XSMB_SEQUENCE = [
-  // 1. Giải Nhất (Quay đầu tiên - 1 giải × 5 chữ số)
-  { step: 1, name: 'Giải Nhất', count: 1, index: 0, digits: 5, key: 'p1', slotId: 'sim-slot-p1-0' },
-
-  // 2. Giải Nhì (Quay thứ hai - 2 giải × 5 chữ số)
-  { step: 2, name: 'Giải Nhì (1/2)', count: 2, index: 0, digits: 5, key: 'p2', slotId: 'sim-slot-p2-0' },
-  { step: 3, name: 'Giải Nhì (2/2)', count: 2, index: 1, digits: 5, key: 'p2', slotId: 'sim-slot-p2-1' },
-
-  // 3. Giải Ba (Quay thứ ba - 6 giải × 5 chữ số)
-  { step: 4, name: 'Giải Ba (1/6)', count: 6, index: 0, digits: 5, key: 'p3', slotId: 'sim-slot-p3-0' },
-  { step: 5, name: 'Giải Ba (2/6)', count: 6, index: 1, digits: 5, key: 'p3', slotId: 'sim-slot-p3-1' },
-  { step: 6, name: 'Giải Ba (3/6)', count: 6, index: 2, digits: 5, key: 'p3', slotId: 'sim-slot-p3-2' },
-  { step: 7, name: 'Giải Ba (4/6)', count: 6, index: 3, digits: 5, key: 'p3', slotId: 'sim-slot-p3-3' },
-  { step: 8, name: 'Giải Ba (5/6)', count: 6, index: 4, digits: 5, key: 'p3', slotId: 'sim-slot-p3-4' },
-  { step: 9, name: 'Giải Ba (6/6)', count: 6, index: 5, digits: 5, key: 'p3', slotId: 'sim-slot-p3-5' },
-
-  // 4. Giải Tư (Quay thứ tư - 4 giải × 4 chữ số)
-  { step: 10, name: 'Giải Tư (1/4)', count: 4, index: 0, digits: 4, key: 'p4', slotId: 'sim-slot-p4-0' },
-  { step: 11, name: 'Giải Tư (2/4)', count: 4, index: 1, digits: 4, key: 'p4', slotId: 'sim-slot-p4-1' },
-  { step: 12, name: 'Giải Tư (3/4)', count: 4, index: 2, digits: 4, key: 'p4', slotId: 'sim-slot-p4-2' },
-  { step: 13, name: 'Giải Tư (4/4)', count: 4, index: 3, digits: 4, key: 'p4', slotId: 'sim-slot-p4-3' },
-
-  // 5. Giải Năm (Quay thứ năm - 6 giải × 4 chữ số)
-  { step: 14, name: 'Giải Năm (1/6)', count: 6, index: 0, digits: 4, key: 'p5', slotId: 'sim-slot-p5-0' },
-  { step: 15, name: 'Giải Năm (2/6)', count: 6, index: 1, digits: 4, key: 'p5', slotId: 'sim-slot-p5-1' },
-  { step: 16, name: 'Giải Năm (3/6)', count: 6, index: 2, digits: 4, key: 'p5', slotId: 'sim-slot-p5-2' },
-  { step: 17, name: 'Giải Năm (4/6)', count: 6, index: 3, digits: 4, key: 'p5', slotId: 'sim-slot-p5-3' },
-  { step: 18, name: 'Giải Năm (5/6)', count: 6, index: 4, digits: 4, key: 'p5', slotId: 'sim-slot-p5-4' },
-  { step: 19, name: 'Giải Năm (6/6)', count: 6, index: 5, digits: 4, key: 'p5', slotId: 'sim-slot-p5-5' },
-
-  // 6. Giải Sáu (Quay thứ sáu - 3 giải × 3 chữ số)
-  { step: 20, name: 'Giải Sáu (1/3)', count: 3, index: 0, digits: 3, key: 'p6', slotId: 'sim-slot-p6-0' },
-  { step: 21, name: 'Giải Sáu (2/3)', count: 3, index: 1, digits: 3, key: 'p6', slotId: 'sim-slot-p6-1' },
-  { step: 22, name: 'Giải Sáu (3/3)', count: 3, index: 2, digits: 3, key: 'p6', slotId: 'sim-slot-p6-2' },
-
-  // 7. Giải Bảy (Quay thứ bảy - 4 giải × 2 chữ số)
-  { step: 23, name: 'Giải Bảy (1/4)', count: 4, index: 0, digits: 2, key: 'p7', slotId: 'sim-slot-p7-0' },
-  { step: 24, name: 'Giải Bảy (2/4)', count: 4, index: 1, digits: 2, key: 'p7', slotId: 'sim-slot-p7-1' },
-  { step: 25, name: 'Giải Bảy (3/4)', count: 4, index: 2, digits: 2, key: 'p7', slotId: 'sim-slot-p7-2' },
-  { step: 26, name: 'Giải Bảy (4/4)', count: 4, index: 3, digits: 2, key: 'p7', slotId: 'sim-slot-p7-3' },
-
-  // 8. Giải Đặc Biệt (Quay cuối cùng sau Giải Bảy - 1 giải × 5 chữ số 👑)
-  { step: 27, name: 'GIẢI ĐẶC BIỆT 👑', count: 1, index: 0, digits: 5, key: 'special', isSpecial: true }
-];
-
-const simState = {
-  isRunning: false,
-  speed: 'normal', // 'normal' | 'fast' | 'instant'
-  stepIndex: 0,
-  drawData: null,
-  timerId: null,
-  rollIntervalId: null,
-  revealedLoto: [],
-};
-
-// Sinh chuỗi ngẫu nhiên có độ dài len
-function generateRandomDigits(len) {
-  let s = '';
-  for (let i = 0; i < len; i++) {
-    s += Math.floor(Math.random() * 10).toString();
-  }
-  return s;
-}
-
-// Sinh kết quả XSMB đầy đủ ngẫu nhiên 27 giải
-function generateFullSimRecord() {
-  return {
-    p1: generateRandomDigits(5),
-    p2: [generateRandomDigits(5), generateRandomDigits(5)],
-    p3: [generateRandomDigits(5), generateRandomDigits(5), generateRandomDigits(5), generateRandomDigits(5), generateRandomDigits(5), generateRandomDigits(5)],
-    p4: [generateRandomDigits(4), generateRandomDigits(4), generateRandomDigits(4), generateRandomDigits(4)],
-    p5: [generateRandomDigits(4), generateRandomDigits(4), generateRandomDigits(4), generateRandomDigits(4), generateRandomDigits(4), generateRandomDigits(4)],
-    p6: [generateRandomDigits(3), generateRandomDigits(3), generateRandomDigits(3)],
-    p7: [generateRandomDigits(2), generateRandomDigits(2), generateRandomDigits(2), generateRandomDigits(2)],
-    special: generateRandomDigits(5)
-  };
-}
-
-function initSimulator() {
-  resetSimulatorUI();
-  renderSimLotoBoard();
-}
-
-function resetSimulatorUI() {
-  stopSimulator();
-  simState.stepIndex = 0;
-  simState.drawData = null;
-  simState.revealedLoto = [];
-
-  if (dom.btnStartSim) {
-    dom.btnStartSim.style.display = 'inline-flex';
-    dom.btnStartSim.innerHTML = '▶ Bắt Đầu Quay';
-  }
-  if (dom.btnStopSim) dom.btnStopSim.style.display = 'none';
-
-  if (dom.simStageText) dom.simStageText.textContent = 'Sẵn sàng quay mô phỏng';
-  if (dom.simCageLabel) dom.simCageLabel.textContent = 'LỒNG CẦU QUAY SỐ XSMB';
-  if (dom.simProgressFill) dom.simProgressFill.style.width = '0%';
-  if (dom.simPrizeCounter) dom.simPrizeCounter.textContent = 'Tiến độ: 0/27 giải (0%)';
-  if (dom.simCurrentPrizeName) dom.simCurrentPrizeName.textContent = 'Chưa bắt đầu';
-
-  // Khởi tạo lại 5 quả bóng trên lồng cầu
-  if (dom.simBallsRow) {
-    dom.simBallsRow.innerHTML = `
-      <div class="sim-ball">-</div>
-      <div class="sim-ball">-</div>
-      <div class="sim-ball">-</div>
-      <div class="sim-ball">-</div>
-      <div class="sim-ball">-</div>
-    `;
-  }
-
-  // Khởi tạo lại các ô trên bảng giải mô phỏng
-  SIM_XSMB_SEQUENCE.forEach(item => {
-    if (item.isSpecial) {
-      if (dom.simSpecialDigits) {
-        dom.simSpecialDigits.innerHTML = `
-          <div class="special-digit-ball">-</div>
-          <div class="special-digit-ball">-</div>
-          <div class="special-digit-ball">-</div>
-          <div class="special-digit-ball last-two">-</div>
-          <div class="special-digit-ball last-two">-</div>
-        `;
-      }
-    } else {
-      const el = document.getElementById(item.slotId);
-      if (el) {
-        el.textContent = '-'.repeat(item.digits);
-        el.className = 'lottery-num sim-slot';
-      }
-    }
-  });
-
-  if (dom.simSummaryBox) {
-    dom.simSummaryBox.style.display = 'none';
-    dom.simSummaryBox.innerHTML = '';
-  }
-
-  renderSimLotoBoard();
-}
-
-function startSimulator() {
-  if (simState.isRunning) return;
-  if (window.soundEngine) window.soundEngine.init();
-
-  if (!simState.drawData || simState.stepIndex >= SIM_XSMB_SEQUENCE.length) {
-    simState.drawData = generateFullSimRecord();
-    simState.stepIndex = 0;
-    simState.revealedLoto = [];
-    resetSimulatorUI();
-    simState.drawData = generateFullSimRecord();
-  }
-
-  simState.isRunning = true;
-  if (dom.btnStartSim) dom.btnStartSim.style.display = 'none';
-  if (dom.btnStopSim) dom.btnStopSim.style.display = 'inline-flex';
-
-  runNextSimStep();
-}
-
-function stopSimulator() {
-  simState.isRunning = false;
-  if (simState.timerId) {
-    clearTimeout(simState.timerId);
-    simState.timerId = null;
-  }
-  if (simState.rollIntervalId) {
-    clearInterval(simState.rollIntervalId);
-    simState.rollIntervalId = null;
-  }
-  if (dom.btnStartSim) {
-    dom.btnStartSim.style.display = 'inline-flex';
-    dom.btnStartSim.innerHTML = '▶ Tiếp Tục';
-  }
-  if (dom.btnStopSim) dom.btnStopSim.style.display = 'none';
-  if (dom.simStageText && simState.stepIndex < SIM_XSMB_SEQUENCE.length) {
-    dom.simStageText.textContent = `Đã tạm dừng (${simState.stepIndex}/27 giải)`;
-  }
-}
-
-function setSimSpeed(speed) {
-  simState.speed = speed;
-  document.querySelectorAll('.sim-speed-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-speed') === speed);
-  });
-}
-
-function runNextSimStep() {
-  if (!simState.isRunning) return;
-
-  if (simState.stepIndex >= SIM_XSMB_SEQUENCE.length) {
-    finishSimulator();
-    return;
-  }
-
-  const stepItem = SIM_XSMB_SEQUENCE[simState.stepIndex];
-  const stepNum = simState.stepIndex + 1;
-  const pct = Math.round((stepNum / 27) * 100);
-
-  // Lấy giá trị trúng thưởng định sẵn cho giải hiện tại
-  let finalVal = '';
-  if (stepItem.isSpecial) {
-    finalVal = simState.drawData.special;
-  } else if (stepItem.count === 1) {
-    finalVal = simState.drawData[stepItem.key];
-  } else {
-    finalVal = simState.drawData[stepItem.key][stepItem.index];
-  }
-
-  // Cập nhật trạng thái
-  if (dom.simStageText) {
-    dom.simStageText.innerHTML = stepItem.isSpecial ?
-      '👑 <strong>ĐANG QUAY: GIẢI ĐẶC BIỆT!</strong>' :
-      `Đang quay: <strong>${stepItem.name}</strong> (${stepNum}/27)`;
-  }
-  if (dom.simProgressFill) dom.simProgressFill.style.width = `${pct}%`;
-  if (dom.simPrizeCounter) dom.simPrizeCounter.textContent = `Tiến độ: ${stepNum}/27 giải (${pct}%)`;
-  if (dom.simCurrentPrizeName) dom.simCurrentPrizeName.textContent = `Lượt: ${stepItem.name}`;
-  if (dom.simCageLabel) {
-    dom.simCageLabel.textContent = `LỒNG CẦU QUAY SỐ: ${stepItem.name.toUpperCase()} (${stepItem.digits} CHỮ SỐ)`;
-  }
-
-  // Chế độ Siêu Tốc (Instant)
-  if (simState.speed === 'instant') {
-    revealSimStepResult(stepItem, finalVal);
-    simState.stepIndex++;
-    if (simState.stepIndex < SIM_XSMB_SEQUENCE.length) {
-      runNextSimStep();
-    } else {
-      finishSimulator();
-    }
-    return;
-  }
-
-  // Chế độ Chuẩn (normal) hoặc Nhanh (fast)
-  const isFast = simState.speed === 'fast';
-  const totalTicks = isFast ? 5 : 8;
-  const tickInterval = isFast ? 40 : 60;
-  const delayAfterReveal = isFast ? 180 : 450;
-
-  let ticks = 0;
-  const targetSlot = stepItem.isSpecial ? null : document.getElementById(stepItem.slotId);
-  if (targetSlot) targetSlot.classList.add('rolling-now');
-
-  simState.rollIntervalId = setInterval(() => {
-    ticks++;
-    if (window.soundEngine) window.soundEngine.playTick();
-
-    const dummyStr = generateRandomDigits(stepItem.digits);
-
-    // Cập nhật bóng lồng cầu
-    if (dom.simBallsRow) {
-      let ballsHtml = '';
-      for (let i = 0; i < 5; i++) {
-        if (i < 5 - stepItem.digits) {
-          ballsHtml += `<div class="sim-ball" style="opacity:0.25">-</div>`;
-        } else {
-          const char = dummyStr[i - (5 - stepItem.digits)] || '0';
-          ballsHtml += `<div class="sim-ball rolling ${stepItem.isSpecial ? 'special' : ''}">${char}</div>`;
-        }
-      }
-      dom.simBallsRow.innerHTML = ballsHtml;
-    }
-
-    // Cập nhật ô số trên bảng
-    if (targetSlot) targetSlot.textContent = dummyStr;
-
-    if (ticks >= totalTicks) {
-      clearInterval(simState.rollIntervalId);
-      simState.rollIntervalId = null;
-
-      revealSimStepResult(stepItem, finalVal);
-      simState.stepIndex++;
-
-      simState.timerId = setTimeout(() => {
-        runNextSimStep();
-      }, delayAfterReveal);
-    }
-  }, tickInterval);
-}
-
-function revealSimStepResult(stepItem, finalVal) {
-  if (stepItem.isSpecial) {
-    if (window.soundEngine) window.soundEngine.playJackpot();
-  } else {
-    if (window.soundEngine) window.soundEngine.playReveal();
-  }
-
-  // 1. Cập nhật lồng cầu
-  if (dom.simBallsRow) {
-    let ballsHtml = '';
-    for (let i = 0; i < 5; i++) {
-      if (i < 5 - stepItem.digits) {
-        ballsHtml += `<div class="sim-ball" style="opacity:0.2">-</div>`;
-      } else {
-        const char = finalVal[i - (5 - stepItem.digits)] || '0';
-        ballsHtml += `<div class="sim-ball revealed ${stepItem.isSpecial ? 'special' : ''}">${char}</div>`;
-      }
-    }
-    dom.simBallsRow.innerHTML = ballsHtml;
-  }
-
-  // 2. Cập nhật bảng kết quả mô phỏng
-  if (stepItem.isSpecial) {
-    if (dom.simSpecialDigits) {
-      let html = '';
-      for (let i = 0; i < finalVal.length; i++) {
-        const isLastTwo = i >= finalVal.length - 2;
-        html += `<div class="special-digit-ball ${isLastTwo ? 'last-two' : ''} reveal-bounce newly-revealed">${finalVal[i]}</div>`;
-      }
-      dom.simSpecialDigits.innerHTML = html;
-    }
-  } else {
-    const el = document.getElementById(stepItem.slotId);
-    if (el) {
-      el.textContent = finalVal;
-      el.className = 'lottery-num sim-slot newly-revealed';
-    }
-  }
-
-  // 3. Cập nhật 2 số cuối vào bảng Đầu - Đuôi Lô tô mô phỏng
-  const loto2D = finalVal.slice(-2);
-  simState.revealedLoto.push(loto2D);
-  renderSimLotoBoard(loto2D);
-}
-
-function renderSimLotoBoard(justAddedNumber = null) {
-  if (!dom.simLotoTableBody) return;
-
-  const heads = Array.from({ length: 10 }, () => []);
-  simState.revealedLoto.forEach(num => {
-    const headDigit = parseInt(num[0], 10);
-    if (!isNaN(headDigit) && headDigit >= 0 && headDigit <= 9) {
-      heads[headDigit].push(num);
-    }
-  });
-
-  let html = '';
-  for (let d = 0; d < 10; d++) {
-    const list = heads[d].sort();
-    const tagsHtml = list.length > 0 ?
-      list.map(n => {
-        const isNew = n === justAddedNumber;
-        return `<span class="loto-tail-badge ${isNew ? 'reveal-bounce' : ''}" style="${isNew ? 'background:var(--gold-gradient);color:#000;font-weight:800;' : ''}">${n}</span>`;
-      }).join(' ') :
-      '<span style="color:var(--text-muted);font-size:0.8rem;">-</span>';
-
-    html += `
-      <tr class="loto-row">
-        <td class="loto-head-cell" style="width:50px; text-align:center; font-weight:800; color:var(--gold-400);">${d}</td>
-        <td class="loto-tail-cell" style="padding:0.4rem 0.75rem;">${tagsHtml}</td>
-      </tr>
-    `;
-  }
-
-  dom.simLotoTableBody.innerHTML = html;
-}
-
-function finishSimulator() {
-  stopSimulator();
-  if (window.soundEngine) window.soundEngine.playJackpot();
-  if (window.confetti) window.confetti.fire(180);
-
-  if (dom.btnStartSim) {
-    dom.btnStartSim.style.display = 'inline-flex';
-    dom.btnStartSim.innerHTML = '🔄 Quay Lại Từ Đầu';
-  }
-  if (dom.btnStopSim) dom.btnStopSim.style.display = 'none';
-
-  if (dom.simStageText) {
-    dom.simStageText.innerHTML = '🎉 <strong>HOÀN TẤT KỲ QUAY MÔ PHỎNG XSMB!</strong>';
-  }
-  if (dom.simProgressFill) dom.simProgressFill.style.width = '100%';
-  if (dom.simPrizeCounter) dom.simPrizeCounter.textContent = '27/27 giải (100% Hoàn tất)';
-
-  // Render tổng kết kết quả
-  if (dom.simSummaryBox && simState.drawData) {
-    const specialVal = simState.drawData.special;
-    const deVal = specialVal.slice(-2);
-
-    // Tính tần suất xuất hiện lô tô
-    const freq = {};
-    simState.revealedLoto.forEach(n => freq[n] = (freq[n] || 0) + 1);
-
-    const multiHits = Object.entries(freq).filter(([n, c]) => c >= 2).map(([n, c]) => `<strong>${n}</strong> (${c} nháy)`);
-    const doubles = simState.revealedLoto.filter(n => n[0] === n[1]);
-    const uniqueDoubles = [...new Set(doubles)];
-
-    dom.simSummaryBox.style.display = 'block';
-    dom.simSummaryBox.innerHTML = `
-      <div style="font-weight:800; font-size:0.95rem; color:var(--gold-400); margin-bottom:0.4rem;">
-        📊 Tổng Kết Kỳ Quay Mô Phỏng
-      </div>
-      <div style="line-height:1.6;">
-        👑 Giải Đặc Biệt: <strong style="color:var(--ruby-400); font-size:1.05rem;">${specialVal}</strong> | Đề về: <strong style="color:var(--gold-400); font-size:1.05rem;">${deVal}</strong><br>
-        🍀 Lô về 2 nháy trở lên: ${multiHits.length > 0 ? multiHits.join(', ') : 'Không có'}<br>
-        💎 Lô kép xuất hiện: ${uniqueDoubles.length > 0 ? uniqueDoubles.map(d => `<strong style="color:var(--cyan-400)">${d}</strong>`).join(', ') : 'Không có'}
-      </div>
-    `;
   }
 }
 
