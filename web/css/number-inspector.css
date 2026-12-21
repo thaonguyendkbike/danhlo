@@ -193,6 +193,63 @@
   font-weight: 600;
 }
 
+/* Today's Calculated Probability Text Bar */
+.inspector-today-prob-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-highlight);
+  border-left: 4px solid var(--brand-navy);
+  background: var(--bg-tertiary);
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.inspector-today-prob-bar.is-high {
+  border-left-color: var(--color-success);
+  background: rgba(22, 163, 74, 0.09);
+}
+
+.inspector-today-prob-bar.is-low {
+  border-left-color: var(--text-muted);
+}
+
+.today-prob-main {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.today-prob-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.today-prob-value {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--brand-red);
+}
+
+.inspector-today-prob-bar.is-high .today-prob-value {
+  color: var(--color-success);
+}
+
+.today-prob-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
 /* 6 KPI Cards */
 .inspector-kpi-grid {
   display: grid;

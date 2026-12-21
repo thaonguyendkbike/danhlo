@@ -31,7 +31,72 @@
     isLoadingCsv: false,
     csvLoadFailed: false,
     lastStats: null,
+    forecastCacheKey: null,
+    forecastCacheResult: null,
   };
+
+  function getVietnamTodayIso() {
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    const vn = new Date(utc + 7 * 3600000);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${vn.getFullYear()}-${pad(vn.getMonth() + 1)}-${pad(vn.getDate())}`;
+  }
+
+  /**
+   * Compute today's/next draw estimated hit probability for `numStr`
+   * using the 7-factor quantitative model from XSMBPredictor (cached per dataset).
+   */
+  function getCalculatedTodayProb(numStr) {
+    if (!window.XSMBPredictor || typeof window.XSMBPredictor.analyzeForNextDraw !== 'function') {
+      return null;
+    }
+    const loaded = getLoadedRecords();
+    if (!loaded || loaded.length < 15) return null;
+
+    const cacheKey = `${loaded.length}_${loaded[0].date}_${loaded[0].status || 'ok'}_${loaded[0].prizes_count || (loaded[0].loto ? loaded[0].loto.length : 0)}`;
+    let analysis = inspectorState.forecastCacheResult;
+    if (inspectorState.forecastCacheKey !== cacheKey || !analysis) {
+      analysis = window.XSMBPredictor.analyzeForNextDraw(loaded, 0, 'balanced');
+      if (!analysis || !Array.isArray(analysis.allCandidates)) return null;
+      inspectorState.forecastCacheKey = cacheKey;
+      inspectorState.forecastCacheResult = analysis;
+    }
+
+    const candidates = analysis.allCandidates;
+    const rankIdx = candidates.findIndex(c => c.num === numStr);
+    if (rankIdx === -1) return null;
+    const cand = candidates[rankIdx];
+
+    // Standardize rawScore across all 100 numbers to calibrate probability around 23.77% baseline
+    let sum = 0;
+    for (let i = 0; i < candidates.length; i++) sum += candidates[i].rawScore;
+    const mean = sum / candidates.length;
+    let sq = 0;
+    for (let i = 0; i < candidates.length; i++) {
+      const d = candidates[i].rawScore - mean;
+      sq += d * d;
+    }
+    const std = Math.sqrt(sq / candidates.length);
+    const zTotal = std > 1e-9 ? Math.max(-2.5, Math.min(2.5, (cand.rawScore - mean) / std)) : 0;
+
+    // Calibrated estimated hit rate for next draw around 23.77% theoretical baseline
+    const estProbPct = Math.max(12.0, Math.min(38.5, THEORETICAL_SINGLE_P + zTotal * 4.2));
+    const diffVsTheory = estProbPct - THEORETICAL_SINGLE_P;
+    const todayIso = getVietnamTodayIso();
+    const isToday = analysis.targetDate === todayIso;
+
+    return {
+      estProbPct,
+      diffVsTheory,
+      rank: rankIdx + 1,
+      score: cand.score,
+      targetDate: analysis.targetDate,
+      targetDowName: analysis.targetDowName,
+      isToday,
+      topReason: cand.reasons && cand.reasons[0] ? cand.reasons[0] : '',
+    };
+  }
 
   function pad2(val) {
     const clean = String(val || '').replace(/\D/g, '');
@@ -524,6 +589,35 @@
     const diffSign = stats.rateDiffVsTheory >= 0 ? '+' : '';
     const diffCls = stats.rateDiffVsTheory >= 0 ? 'pos' : 'neg';
 
+    const todayCalc = getCalculatedTodayProb(stats.num);
+    const todayProbHtml = todayCalc
+      ? (() => {
+          const cDiffSign = todayCalc.diffVsTheory >= 0 ? '+' : '';
+          const toneCls = todayCalc.estProbPct >= THEORETICAL_SINGLE_P + 2
+            ? 'is-high'
+            : (todayCalc.estProbPct <= THEORETICAL_SINGLE_P - 2 ? 'is-low' : 'is-mid');
+          const dayLabel = todayCalc.isToday
+            ? `hôm nay (${formatDateVN(todayCalc.targetDate)})`
+            : `kỳ tới (${todayCalc.targetDowName}, ${formatDateVN(todayCalc.targetDate)})`;
+          return `
+            <div class="inspector-today-prob-bar ${toneCls}" role="status">
+              <div class="today-prob-main">
+                <span class="today-prob-icon" aria-hidden="true">🔮</span>
+                <span>Tỉ lệ về <strong>${dayLabel}</strong> theo tính toán 7 tiêu chí:</span>
+                <strong class="today-prob-value">${todayCalc.estProbPct.toFixed(2)}%</strong>
+              </div>
+              <div class="today-prob-meta">
+                <span>${cDiffSign}${todayCalc.diffVsTheory.toFixed(2)}% so với chuẩn ${THEORETICAL_SINGLE_P.toFixed(2)}%</span>
+                <span>•</span>
+                <span>Hạng <strong>#${todayCalc.rank}/100</strong></span>
+                <span>•</span>
+                <span>Điểm <strong>${todayCalc.score}/100đ</strong></span>
+              </div>
+            </div>
+          `;
+        })()
+      : '';
+
     const ganStatusHtml = stats.currentGan === 0
       ? `<span class="kpi-badge win">Vừa về kỳ mới nhất!</span>`
       : (stats.currentGan >= 10
@@ -639,6 +733,8 @@
           Phạm vi: <strong>${formatDateVN(stats.dateFrom)} → ${formatDateVN(stats.dateTo)}</strong> (${stats.totalDraws.toLocaleString('vi-VN')} kỳ)
         </div>
       </div>
+
+      ${todayProbHtml}
 
       ${inspectorState.csvLoadFailed ? `<div class="inspector-warn-note">Không thể tải file toàn lịch sử CSV; đang hiển thị dữ liệu ${loadedCount} kỳ đã nạp sẵn.</div>` : ''}
 
