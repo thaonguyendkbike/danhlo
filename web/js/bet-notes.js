@@ -356,7 +356,7 @@
       if (this.dom.btnAutoCheck) {
         this.dom.btnAutoCheck.addEventListener('click', () => {
           this.render();
-          this.showToast('✅ Đã cập nhật và đối chiếu kết quả mới nhất!', 'success');
+          this.showToast('Đã cập nhật và đối chiếu kết quả mới nhất!', 'success');
         });
       }
 
@@ -640,7 +640,7 @@
             note: noteDesc,
             updatedAt: Date.now()
           };
-          this.showToast('✅ Đã cập nhật ghi chú thành công!', 'success');
+          this.showToast('Đã cập nhật ghi chú thành công!', 'success');
         }
       } else {
         // Create new note
@@ -656,7 +656,7 @@
           createdAt: Date.now()
         };
         this.notes.unshift(newNote);
-        this.showToast('🎉 Đã thêm vào sổ ghi thành công!', 'success');
+        this.showToast('Đã thêm vào sổ ghi thành công!', 'success');
       }
 
       this.saveNotes();
@@ -667,12 +667,12 @@
     resetForm() {
       this.editingId = null;
       if (this.dom.noteEditId) this.dom.noteEditId.value = '';
-      if (this.dom.formCardTitle) this.dom.formCardTitle.textContent = '➕ Ghi Số';
+      if (this.dom.formCardTitle) this.dom.formCardTitle.textContent = 'Ghi Số';
       if (this.dom.formModeBadge) {
         this.dom.formModeBadge.textContent = 'Thêm mới';
         this.dom.formModeBadge.className = 'header-badge';
       }
-      if (this.dom.btnSaveNote) this.dom.btnSaveNote.textContent = '💾 Lưu Sổ';
+      if (this.dom.btnSaveNote) this.dom.btnSaveNote.textContent = 'Lưu Sổ';
       if (this.dom.btnCancelEdit) this.dom.btnCancelEdit.style.display = 'none';
 
       if (this.dom.inputNumbers) this.dom.inputNumbers.value = '';
@@ -705,12 +705,12 @@
       this.updateNumbersPreview();
       this.updateAmountVerbal();
 
-      if (this.dom.formCardTitle) this.dom.formCardTitle.textContent = '✏️ Sửa Ghi Chú';
+      if (this.dom.formCardTitle) this.dom.formCardTitle.textContent = 'Sửa Ghi Chú';
       if (this.dom.formModeBadge) {
         this.dom.formModeBadge.textContent = 'Đang sửa';
         this.dom.formModeBadge.className = 'header-badge badge-warning';
       }
-      if (this.dom.btnSaveNote) this.dom.btnSaveNote.textContent = '💾 Cập Nhật';
+      if (this.dom.btnSaveNote) this.dom.btnSaveNote.textContent = 'Cập Nhật';
       if (this.dom.btnCancelEdit) this.dom.btnCancelEdit.style.display = 'inline-flex';
 
       window.scrollTo({ top: 120, behavior: 'smooth' });
@@ -722,7 +722,7 @@
       this.saveNotes();
       if (this.editingId === id) this.resetForm();
       this.render();
-      this.showToast('🗑️ Đã xóa ghi chú!', 'info');
+      this.showToast('Đã xóa ghi chú!', 'info');
     }
 
     clearAllNotes() {
@@ -812,12 +812,12 @@
           // Check live status if available
           if (rec && rec.status === 'drawing') {
             result.status = 'pending';
-            result.statusLabel = 'Đang quay 🔴';
+            result.statusLabel = 'Đang quay ';
             result.badgeClass = 'badge-live';
             result.details = 'Đang mở thưởng 18h15';
           } else {
             result.status = 'pending';
-            result.statusLabel = 'Chờ 18h15 ⏳';
+            result.statusLabel = 'Chờ 18h15 ';
             result.badgeClass = 'badge-pending';
             result.details = 'Mở thưởng lúc 18h15';
           }
@@ -855,7 +855,7 @@
         result.hitsCount = totalHits;
         if (totalHits > 0) {
           result.status = 'win';
-          result.statusLabel = `Trúng ${totalHits} nháy! 🌟`;
+          result.statusLabel = `Trúng ${totalHits} nháy! `;
           result.badgeClass = 'badge-win';
           result.details = `Về: ${hitDetails.join(', ')}`;
 
@@ -868,7 +868,7 @@
           }
         } else {
           result.status = 'lose';
-          result.statusLabel = 'Không về ❌';
+          result.statusLabel = 'Không về ';
           result.badgeClass = 'badge-lose';
           result.details = '0 / ' + note.numbers.length + ' con';
           result.totalWin = 0;
@@ -879,7 +879,7 @@
         const isMatched = note.numbers.includes(special2D);
         if (isMatched) {
           result.status = 'win';
-          result.statusLabel = `Trúng Đề ${special2D}! 🎯`;
+          result.statusLabel = `Trúng Đề ${special2D}! `;
           result.badgeClass = 'badge-win-special';
           result.hitsCount = 1;
           result.winNumbers.push(special2D);
@@ -889,7 +889,7 @@
           result.totalWin = note.amount * multiplier;
         } else {
           result.status = 'lose';
-          result.statusLabel = `Về ĐB: ${special2D} ❌`;
+          result.statusLabel = `Về ĐB: ${special2D} `;
           result.badgeClass = 'badge-lose';
           result.details = `Giải ĐB: ${rec.special}`;
           result.totalWin = 0;
@@ -900,7 +900,7 @@
         const isMatched = note.numbers.includes(special3D);
         if (isMatched) {
           result.status = 'win';
-          result.statusLabel = `Trúng 3 Càng ${special3D}! 🔥`;
+          result.statusLabel = `Trúng 3 Càng ${special3D}! `;
           result.badgeClass = 'badge-win-special';
           result.hitsCount = 1;
           result.winNumbers.push(special3D);
@@ -910,7 +910,7 @@
           result.totalWin = note.amount * multiplier;
         } else {
           result.status = 'lose';
-          result.statusLabel = `Về ${special3D} ❌`;
+          result.statusLabel = `Về ${special3D} `;
           result.badgeClass = 'badge-lose';
           result.details = `Giải ĐB: ${rec.special}`;
           result.totalWin = 0;
@@ -923,7 +923,7 @@
 
         if (matched.length === totalNeeded && totalNeeded >= 2) {
           result.status = 'win';
-          result.statusLabel = `Trúng Xiên ${totalNeeded}! 🎉`;
+          result.statusLabel = `Trúng Xiên ${totalNeeded}! `;
           result.badgeClass = 'badge-win';
           result.hitsCount = 1;
           result.winNumbers = [...matched];
@@ -936,7 +936,7 @@
           result.totalWin = note.amount * multi;
         } else {
           result.status = 'lose';
-          result.statusLabel = `Trượt Xiên (${matched.length}/${totalNeeded}) ❌`;
+          result.statusLabel = `Trượt Xiên (${matched.length}/${totalNeeded}) `;
           result.badgeClass = 'badge-lose';
           result.details = matched.length > 0 ? `Chỉ về: ${matched.join(', ')}` : 'Không về số nào';
           result.totalWin = 0;
@@ -947,13 +947,13 @@
         const matched = note.numbers.filter(num => lotoList.includes(num));
         if (matched.length > 0) {
           result.status = 'win';
-          result.statusLabel = `Khớp ${matched.length} số 🌟`;
+          result.statusLabel = `Khớp ${matched.length} số `;
           result.badgeClass = 'badge-win';
           result.winNumbers = matched;
           result.details = `Về: ${matched.join(', ')}`;
         } else {
           result.status = 'lose';
-          result.statusLabel = 'Không về ❌';
+          result.statusLabel = 'Không về ';
           result.badgeClass = 'badge-lose';
           result.details = 'Không khớp số nào';
         }
@@ -1084,7 +1084,7 @@
           <div class="pnl-net text-danger">Thua</div>
         `;
       } else if (check.status === 'pending') {
-        actualDisplay = `<span class="pnl-pending">Chờ KQ ⏳</span>`;
+        actualDisplay = `<span class="pnl-pending">Chờ KQ </span>`;
       } else {
         actualDisplay = `<span class="pnl-pending" style="color:var(--text-muted);">Chưa có KQ</span>`;
       }
@@ -1113,7 +1113,7 @@
           <!-- Desktop Columns -->
           <td class="col-desktop">
             <a href="javascript:void(0)" onclick="window.betNotesManager.jumpToBoardDate('${note.date}')" class="date-link" title="Xem bảng KQ ngày này">
-              📅 ${this.formatDateVN(note.date)}
+              ${this.formatDateVN(note.date)}
             </a>
           </td>
           <td class="col-desktop">
@@ -1142,8 +1142,8 @@
           </td>
           <td class="col-desktop" style="text-align: center;">
             <div class="action-btn-group">
-              <button class="btn-action-icon" onclick="window.betNotesManager.editNote('${note.id}')" title="Sửa">✏️</button>
-              <button class="btn-action-icon btn-action-delete" onclick="window.betNotesManager.deleteNote('${note.id}')" title="Xóa">🗑️</button>
+              <button class="btn-action-icon" onclick="window.betNotesManager.editNote('${note.id}')" title="Sửa">Sửa</button>
+              <button class="btn-action-icon btn-action-delete" onclick="window.betNotesManager.deleteNote('${note.id}')" title="Xóa">Xóa</button>
             </div>
           </td>
 
@@ -1154,12 +1154,12 @@
                 <div class="m-card-tag-date">
                   <span class="type-badge ${typeMeta.class}">${typeMeta.label}</span>
                   <a href="javascript:void(0)" onclick="window.betNotesManager.jumpToBoardDate('${note.date}')" class="m-card-date">
-                    📅 ${this.formatDateShort(note.date)}
+                    ${this.formatDateShort(note.date)}
                   </a>
                 </div>
                 <div class="action-btn-group">
-                  <button class="btn-action-icon" onclick="window.betNotesManager.editNote('${note.id}')" title="Sửa">✏️</button>
-                  <button class="btn-action-icon btn-action-delete" onclick="window.betNotesManager.deleteNote('${note.id}')" title="Xóa">🗑️</button>
+                  <button class="btn-action-icon" onclick="window.betNotesManager.editNote('${note.id}')" title="Sửa">Sửa</button>
+                  <button class="btn-action-icon btn-action-delete" onclick="window.betNotesManager.deleteNote('${note.id}')" title="Xóa">Xóa</button>
                 </div>
               </div>
 
@@ -1187,7 +1187,7 @@
                   <span class="result-badge ${check.badgeClass}">${check.statusLabel}</span>
                   ${check.details ? `<span class="result-detail-text">${check.details}</span>` : ''}
                 </div>
-                ${note.note ? `<div class="m-card-note">📌 ${note.note}</div>` : ''}
+                ${note.note ? `<div class="m-card-note">${note.note}</div>` : ''}
               </div>
             </div>
           </td>
@@ -1266,8 +1266,8 @@
       let totalCost = 0;
       let totalPotentialWin = 0;
       let totalWin = 0;
-      let text = `📝 SỔ GHI SỐ & KẾT QUẢ XSMB\n`;
-      text += `📅 Ngày xuất: ${this.formatDateVN(this.getTodayDateStr())}\n`;
+      let text = `SỔ GHI SỐ & KẾT QUẢ XSMB\n`;
+      text += `Ngày xuất: ${this.formatDateVN(this.getTodayDateStr())}\n`;
       text += `------------------------------------\n`;
 
       filtered.forEach((n, idx) => {
@@ -1283,27 +1283,27 @@
 
         let resStr = '';
         if (check.status === 'win') {
-          resStr = `🏆 ${check.statusLabel} (+${this.formatCurrency(check.totalWin)} | Lãi: +${this.formatCurrency(check.pnl)})`;
+          resStr = `${check.statusLabel} (+${this.formatCurrency(check.totalWin)} | Lãi: +${this.formatCurrency(check.pnl)})`;
         } else if (check.status === 'lose') {
-          resStr = `❌ ${check.statusLabel} (-${this.formatCurrency(check.totalCost)})`;
+          resStr = `${check.statusLabel} (-${this.formatCurrency(check.totalCost)})`;
         } else {
-          resStr = `⏳ ${check.statusLabel}`;
+          resStr = `${check.statusLabel}`;
         }
 
-        text += `${idx + 1}. [${this.formatDateVN(n.date)}] ${typeStr}: ${numStr} (${amtStr})\n   ➔ Tạm tính nếu trúng: ${this.formatCurrency(check.potentialWin)}\n   ➔ Thực tế: ${resStr}\n`;
+        text += `${idx + 1}. [${this.formatDateVN(n.date)}] ${typeStr}: ${numStr} (${amtStr})\n   Tạm tính nếu trúng: ${this.formatCurrency(check.potentialWin)}\n   Thực tế: ${resStr}\n`;
       });
 
       const netPnl = totalWin - totalCost;
       const sign = netPnl >= 0 ? '+' : '';
       text += `------------------------------------\n`;
-      text += `💳 Tổng tiền vào: ${this.formatCurrency(totalCost)}\n`;
-      text += `🎯 Tổng tạm tính (nếu trúng hết): ${this.formatCurrency(totalPotentialWin)}\n`;
-      text += `🏆 Tổng thực tế thu về: ${this.formatCurrency(totalWin)}\n`;
-      text += `💰 Lợi nhuận thực tế: ${sign}${this.formatCurrency(netPnl)}\n`;
-      text += `Hội Đam Mê Số Học DK - Chúc Bạn May Mắn! 🍀`;
+      text += `Tổng tiền vào: ${this.formatCurrency(totalCost)}\n`;
+      text += `Tổng tạm tính (nếu trúng hết): ${this.formatCurrency(totalPotentialWin)}\n`;
+      text += `Tổng thực tế thu về: ${this.formatCurrency(totalWin)}\n`;
+      text += `Lợi nhuận thực tế: ${sign}${this.formatCurrency(netPnl)}\n`;
+      text += `Hội Đam Mê Số Học DK - Chúc Bạn May Mắn! `;
 
       navigator.clipboard.writeText(text).then(() => {
-        this.showToast('📋 Đã sao chép báo cáo Zalo vào Clipboard!', 'success');
+        this.showToast('Đã sao chép báo cáo Zalo vào Clipboard!', 'success');
       }).catch(() => {
         prompt('Sao chép nội dung báo cáo dưới đây:', text);
       });
@@ -1317,7 +1317,7 @@
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
-      this.showToast('💾 Đã xuất file JSON thành công!', 'success');
+      this.showToast('Đã xuất file JSON thành công!', 'success');
     }
 
     exportCsv() {
@@ -1352,7 +1352,7 @@
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
-      this.showToast('📊 Đã xuất file CSV (Excel) thành công!', 'success');
+      this.showToast('Đã xuất file CSV (Excel) thành công!', 'success');
     }
 
     handleFileImport(e) {
@@ -1382,7 +1382,7 @@
             });
             this.saveNotes();
             this.render();
-            this.showToast(`📥 Đã nhập thêm ${added} mục thành công!`, 'success');
+            this.showToast(`Đã nhập thêm ${added} mục thành công!`, 'success');
           }
         } catch (err) {
           alert('Lỗi khi đọc file JSON: ' + err.message);
@@ -1417,7 +1417,7 @@
       this.saveSettings();
       this.render();
       if (this.dom.settingsPanel) this.dom.settingsPanel.style.display = 'none';
-      this.showToast('⚙️ Đã lưu cài đặt tỷ lệ cược thành công!', 'success');
+      this.showToast('Đã lưu cài đặt tỷ lệ cược thành công!', 'success');
     }
 
     showToast(message, type = 'info') {

@@ -581,8 +581,8 @@
       {
         id: 'all_csv',
         label: inspectorState.isLoadingCsv
-          ? '⏳ Đang tải...'
-          : (allCsvCount ? `Toàn lịch sử (${allCsvCount.toLocaleString('vi-VN')} kỳ)` : '📂 Toàn lịch sử (2005–2026)'),
+          ? 'Đang tải...'
+          : (allCsvCount ? `Toàn lịch sử (${allCsvCount.toLocaleString('vi-VN')} kỳ)` : 'Toàn lịch sử (2005–2026)'),
       },
     ];
 
@@ -602,7 +602,7 @@
           return `
             <div class="inspector-today-prob-bar ${toneCls}" role="status">
               <div class="today-prob-main">
-                <span class="today-prob-icon" aria-hidden="true">🔮</span>
+                <span class="today-prob-icon" aria-hidden="true"></span>
                 <span>Tỉ lệ về <strong>${dayLabel}</strong> theo tính toán 7 tiêu chí:</span>
                 <strong class="today-prob-value">${todayCalc.estProbPct.toFixed(2)}%</strong>
               </div>
@@ -632,7 +632,7 @@
           (${stats.latestHit.matches.map(m => `${m.prizeLabel}: ${m.fullVal}`).join(', ')})
         </div>
         <button type="button" class="inspector-link-btn" data-jump-date="${stats.latestHit.date}">
-          🎯 Mở bảng ngày ${formatDateVN(stats.latestHit.date)} →
+          Mở bảng ngày ${formatDateVN(stats.latestHit.date)} →
         </button>
       `
       : `<div class="kpi-value-md">Chưa xuất hiện</div><div class="kpi-sub">Không về trong ${stats.totalDraws} kỳ đang xét</div>`;
@@ -706,7 +706,7 @@
             </th>
             <td>
               <span class="hit-count-pill ${ev.hits >= 2 ? 'multi' : ''}">${ev.hits} nháy</span>
-              ${ev.isSpecial ? '<span class="hit-sp-pill">👑 Đề ĐB</span>' : ''}
+              ${ev.isSpecial ? '<span class="hit-sp-pill">Đề ĐB</span>' : ''}
             </td>
             <td class="col-prizes">
               ${ev.matches.map(m => `<span class="prize-match-chip ${m.prizeKey === 'special' ? 'sp' : ''}">${m.prizeLabel}: <b>${m.fullVal}</b></span>`).join(' ')}
@@ -778,7 +778,7 @@
 
       <!-- Multi-hit, Streaks & Rhythm Section -->
       <section class="inspector-section-card">
-        <h2 class="inspector-sec-title">⏱️ Nhịp Về, Số Nháy &amp; Lô Rơi</h2>
+        <h2 class="inspector-sec-title">Nhịp Về, Số Nháy &amp; Lô Rơi</h2>
         <div class="inspector-mini-stats-row">
           <div class="mini-stat-box">
             <span>Về 1 nháy</span>
@@ -820,22 +820,22 @@
       <!-- 2-Column Distributions: Prize Tiers & Day of Week -->
       <div class="inspector-2col-grid">
         <section class="inspector-section-card">
-          <h2 class="inspector-sec-title">🏆 Phân Bố Theo Giải (Tổng ${stats.totalHits} nháy)</h2>
+          <h2 class="inspector-sec-title">Phân Bố Theo Giải (Tổng ${stats.totalHits} nháy)</h2>
           <div class="dist-bars-list">${prizeBarsHtml}</div>
         </section>
 
         <section class="inspector-section-card">
-          <h2 class="inspector-sec-title">📅 Tỷ Lệ Về Theo Thứ Trong Tuần</h2>
+          <h2 class="inspector-sec-title">Tỷ Lệ Về Theo Thứ Trong Tuần</h2>
           <div class="dist-bars-list">${dowBarsHtml}</div>
         </section>
       </div>
 
       <!-- Mirror, Co-occurrence & Next-day Bac Nho -->
       <section class="inspector-section-card">
-        <h2 class="inspector-sec-title">🔗 Cặp Lộn, Số Hay Về Cùng &amp; Bạc Nhớ Hôm Sau</h2>
+        <h2 class="inspector-sec-title">Cặp Lộn, Số Hay Về Cùng &amp; Bạc Nhớ Hôm Sau</h2>
         <div class="inspector-relations-grid">
           <div class="relation-box">
-            <div class="relation-label">${stats.isKep ? '💎 Số Kép Bằng' : `🔄 So sánh Cặp Lộn (${stats.mirror})`}</div>
+            <div class="relation-label">${stats.isKep ? 'Số Kép Bằng' : `So sánh Cặp Lộn (${stats.mirror})`}</div>
             ${stats.isKep
               ? `<div class="relation-text"><strong>${stats.num}</strong> là lô kép bằng (không có số lộn khác).</div>`
               : `
@@ -849,7 +849,7 @@
           </div>
 
           <div class="relation-box">
-            <div class="relation-label">🤝 Top 5 hay về CÙNG KỲ với ${stats.num}</div>
+            <div class="relation-label">Top 5 hay về CÙNG KỲ với ${stats.num}</div>
             <div class="rel-chips-wrap">
               ${stats.topCoOccur.map(item => `
                 <button type="button" class="rel-num-chip" data-inspect-num="${item.num}" title="Về cùng ${stats.num} trong ${item.count}/${stats.hitDraws} kỳ">
@@ -860,7 +860,7 @@
           </div>
 
           <div class="relation-box">
-            <div class="relation-label">⏭️ Bạc nhớ: Top 5 hay về HÔM SAU khi có ${stats.num}</div>
+            <div class="relation-label">Bạc nhớ: Top 5 hay về HÔM SAU khi có ${stats.num}</div>
             <div class="rel-chips-wrap">
               ${stats.topNextDay.map(item => `
                 <button type="button" class="rel-num-chip" data-inspect-num="${item.num}" title="Về vào kỳ kế tiếp sau ${stats.num}: ${item.count}/${stats.nextDayOpportunities} lần">
@@ -875,7 +875,7 @@
       <!-- Detailed Hit Dates Table -->
       <section class="inspector-section-card">
         <div class="inspector-history-head">
-          <h2 class="inspector-sec-title">📜 Danh Sách Các Ngày Về (${filteredEvents.length} kỳ)</h2>
+          <h2 class="inspector-sec-title">Danh Sách Các Ngày Về (${filteredEvents.length} kỳ)</h2>
           <div class="inspector-filter-group" role="group" aria-label="Lọc danh sách ngày về">
             <button type="button" class="inspector-filter-btn ${inspectorState.hitFilter === 'all' ? 'active' : ''}" data-hit-filter="all">Tất cả (${stats.hitEvents.length})</button>
             <button type="button" class="inspector-filter-btn ${inspectorState.hitFilter === 'special' ? 'active' : ''}" data-hit-filter="special">Đề ĐB (${stats.specialHits})</button>
@@ -931,7 +931,7 @@
         descInput.value = `Tra cứu lô ${num}: ${s.totalHits} lượt (${s.hitRate.toFixed(1)}%), gan ${s.currentGan} kỳ`;
       }
       if (window.betNotesManager.showToast) {
-        window.betNotesManager.showToast(`📝 Đã điền sẵn lô ${num} vào Sổ Ghi!`, 'success');
+        window.betNotesManager.showToast(`Đã điền sẵn lô ${num} vào Sổ Ghi!`, 'success');
       }
     }
   }

@@ -989,22 +989,30 @@
 }
 
 .btn-action-icon {
-  background: transparent;
-  border: none;
-  font-size: 0.95rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.76rem;
+  font-weight: 700;
   cursor: pointer;
-  padding: 0.25rem 0.35rem;
+  padding: 0.22rem 0.5rem;
   border-radius: var(--radius-xs);
   transition: all var(--transition-fast);
 }
 
 .btn-action-icon:hover {
-  background: var(--bg-tertiary);
-  transform: scale(1.15);
+  background: var(--bg-muted);
+  border-color: var(--border-highlight);
+}
+
+.btn-action-delete {
+  color: var(--color-danger);
 }
 
 .btn-action-delete:hover {
   background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.35);
 }
 
 /* Empty State */

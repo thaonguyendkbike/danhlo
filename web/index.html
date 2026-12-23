@@ -17,10 +17,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css?v=20261221_v11">
-  <link rel="stylesheet" href="css/bet-notes.css?v=20261221_v11">
-  <link rel="stylesheet" href="css/predictor.css?v=20261221_v11">
-  <link rel="stylesheet" href="css/number-inspector.css?v=20261221_v12">
+  <link rel="stylesheet" href="css/style.css?v=20261223_v17">
+  <link rel="stylesheet" href="css/bet-notes.css?v=20261223_v15">
+  <link rel="stylesheet" href="css/predictor.css?v=20261223_v15">
+  <link rel="stylesheet" href="css/number-inspector.css?v=20261223_v15">
 </head>
 <body class="entry-mode">
 
@@ -42,69 +42,35 @@
         <!-- Action Buttons -->
         <div class="header-actions">
           <button class="btn-sync" id="btn-sync-header" title="Kiểm tra và cập nhật kết quả mới nhất">
-            <span id="sync-icon-spin">🔄</span> <span class="btn-sync-text">Cập nhật</span>
+            <span id="sync-icon-spin" style="display:none;"></span><span class="btn-sync-text">Cập nhật</span>
           </button>
-          <button class="icon-btn" id="sound-toggle-btn" title="Bật/Tắt âm thanh" aria-label="Toggle Sound">🔔</button>
-          <button class="icon-btn" id="theme-toggle-btn" title="Đổi giao diện sáng/tối" aria-label="Toggle Theme">🌙</button>
+          <button class="icon-btn" id="sound-toggle-btn" title="Bật/Tắt âm thanh" aria-label="Toggle Sound">Âm: Bật</button>
+          <button class="icon-btn" id="theme-toggle-btn" title="Đổi giao diện sáng/tối" aria-label="Toggle Theme">Tối</button>
         </div>
       </div>
     </div>
   </header>
 
   <!-- Entry Selection Gateway (Shown on initial load & when clicking DK logo) -->
-  <section class="entry-gateway" id="entry-gateway" aria-labelledby="entry-gateway-title">
+  <section class="entry-gateway" id="entry-gateway" aria-label="Chọn mục truy cập">
     <div class="entry-gateway-inner">
-      <div class="entry-gateway-head">
-        <div class="entry-gateway-kicker">XỔ SỐ KIẾN THIẾT MIỀN BẮC • XSMB</div>
-        <h2 class="entry-gateway-title" id="entry-gateway-title">Chọn mục bạn muốn truy cập</h2>
-        <p class="entry-gateway-sub" id="entry-latest-meta">Đang tải dữ liệu kỳ quay mới nhất...</p>
-      </div>
-
       <div class="entry-choices-grid" role="group" aria-label="4 mục truy cập chính">
         <button type="button" class="entry-choice-card tone-red" data-enter-tab="board">
-          <div class="entry-card-top">
-            <span class="entry-card-icon" aria-hidden="true">🎯</span>
-            <span class="entry-card-badge" id="entry-board-badge">27 giải XSMB</span>
-          </div>
-          <div class="entry-card-title">Bảng Kết Quả</div>
-          <p class="entry-card-desc">Tra cứu đầy đủ 27 giải XSMB mới nhất, bảng Đầu – Đuôi lô tô và trực tiếp mở thưởng 18h15.</p>
-          <span class="entry-card-cta">Mở bảng kết quả →</span>
+          <span class="entry-card-title">Bảng Kết Quả</span>
         </button>
 
         <button type="button" class="entry-choice-card tone-navy" data-enter-tab="predict">
-          <div class="entry-card-top">
-            <span class="entry-card-icon" aria-hidden="true">🔮</span>
-            <span class="entry-card-badge" id="entry-predict-badge">7 tiêu chí • Kiểm chứng</span>
-          </div>
-          <div class="entry-card-title">Chốt 2 Số</div>
-          <p class="entry-card-desc">Phân tích Cầu vị trí, Bạc nhớ Markov, Hồi quy tần suất và Chu kỳ lượt để gợi ý 2 con số khả thi nhất.</p>
-          <span class="entry-card-cta">Xem phân tích 2 số →</span>
+          <span class="entry-card-title">Chốt 2 Số</span>
         </button>
 
         <button type="button" class="entry-choice-card tone-emerald" data-enter-tab="notes">
-          <div class="entry-card-top">
-            <span class="entry-card-icon" aria-hidden="true">📝</span>
-            <span class="entry-card-badge">Tự động dò KQ</span>
-          </div>
-          <div class="entry-card-title">Sổ Ghi Số &amp; Tiền</div>
-          <p class="entry-card-desc">Ghi chép số cược mỗi ngày, tự đối chiếu 27 giải XSMB, tính lãi/lỗ chuẩn xác và sao lưu dữ liệu.</p>
-          <span class="entry-card-cta">Mở sổ ghi số →</span>
+          <span class="entry-card-title">Sổ Ghi Số &amp; Tiền</span>
         </button>
 
         <button type="button" class="entry-choice-card tone-amber" data-enter-tab="stats">
-          <div class="entry-card-top">
-            <span class="entry-card-icon" aria-hidden="true">📊</span>
-            <span class="entry-card-badge">Phân tích 00–99</span>
-          </div>
-          <div class="entry-card-title">Thống Kê &amp; Lô Gan</div>
-          <p class="entry-card-desc">Top 10 lô gan lâu chưa về, Top 10 lô về nhiều trong 30 kỳ và ma trận nhiệt 100 số chi tiết.</p>
-          <span class="entry-card-cta">Xem thống kê →</span>
+          <span class="entry-card-title">Thống Kê &amp; Lô Gan</span>
         </button>
       </div>
-
-      <p class="entry-gateway-note">
-        Sau khi vào, bạn vẫn có thể chuyển nhanh tất cả 5 mục (bao gồm <strong>Lịch Sử Kỳ Quay</strong>) trên thanh điều hướng, hoặc bấm logo <strong>DK</strong> để quay lại đây.
-      </p>
     </div>
   </section>
 
@@ -116,34 +82,34 @@
       <ul class="nav-tabs" role="tablist">
         <li class="nav-tab-item" role="presentation">
           <button class="nav-tab-btn active" id="tab-btn-board" data-tab="board" role="tab" aria-selected="true">
-            🎯 Bảng Kết Quả
+            Bảng Kết Quả
           </button>
         </li>
         <li class="nav-tab-item" role="presentation">
           <button class="nav-tab-btn" id="tab-btn-predict" data-tab="predict" role="tab" aria-selected="false">
-            🔮 Chốt 2 Số
+            Chốt 2 Số
           </button>
         </li>
         <li class="nav-tab-item" role="presentation">
           <button class="nav-tab-btn" id="tab-btn-notes" data-tab="notes" role="tab" aria-selected="false">
-            📝 Sổ Ghi Số & Tiền
+            Sổ Ghi Số & Tiền
           </button>
         </li>
         <li class="nav-tab-item" role="presentation">
           <button class="nav-tab-btn" id="tab-btn-stats" data-tab="stats" role="tab" aria-selected="false">
-            📊 Thống Kê & Lô Gan
+            Thống Kê & Lô Gan
           </button>
         </li>
         <li class="nav-tab-item" role="presentation">
           <button class="nav-tab-btn" id="tab-btn-history" data-tab="history" role="tab" aria-selected="false">
-            📜 Lịch Sử Kỳ Quay
+            Lịch Sử Kỳ Quay
           </button>
         </li>
       </ul>
 
       <!-- Quick 2-digit Historical Lookup -->
       <div class="quick-search-box" id="quick-search-container" title="Nhập 2 số để xem đầy đủ lịch sử: số lượt, tỷ lệ, lô gan, ngày về gần nhất...">
-        <span>🔎 Tìm lô:</span>
+        <span>Tìm lô:</span>
         <input type="text" id="quick-search-input" inputmode="numeric" maxlength="2" placeholder="VD: 51" autocomplete="off" aria-label="Nhập 2 chữ số lô để tra cứu lịch sử">
         <button type="button" class="quick-search-go-btn" id="quick-search-btn" title="Xem hồ sơ lịch sử số này">Tra cứu</button>
       </div>
@@ -157,9 +123,9 @@
       <!-- Date Control Bar -->
       <div class="date-bar" id="date-navigation-bar">
         <div class="date-selector-group">
-          <button class="date-nav-btn" id="btn-next-day" title="Xem kỳ quay mới hơn">◀ Mới hơn</button>
+          <button class="date-nav-btn" id="btn-next-day" title="Xem kỳ quay mới hơn">Mới hơn</button>
           <input type="date" id="date-picker" class="date-picker-input" title="Chọn ngày xem kết quả">
-          <button class="date-nav-btn" id="btn-prev-day" title="Xem kỳ quay cũ hơn">Cũ hơn ▶</button>
+          <button class="date-nav-btn" id="btn-prev-day" title="Xem kỳ quay cũ hơn">Cũ hơn</button>
         </div>
 
         <div class="date-shortcuts">
@@ -171,13 +137,13 @@
 
         <div class="board-action-group">
           <button class="board-action-btn" id="btn-quick-note" onclick="jumpToNotesForDate()" title="Ghi chú số/tiền cho ngày này vào Sổ Ghi">
-            📝 Ghi số ngày này
+            Ghi số ngày này
           </button>
           <button class="board-action-btn" id="btn-copy-result" onclick="copyResultFormatted()" title="Sao chép kết quả gửi Zalo/Telegram">
-            📋 Sao chép text
+            Sao chép text
           </button>
           <button class="board-action-btn" id="btn-print-result" onclick="window.print()" title="In bảng kết quả">
-            🖨️ In bảng
+            In bảng
           </button>
         </div>
       </div>
@@ -189,7 +155,7 @@
         <section class="prize-board-card" id="section-board">
           <header class="board-header">
             <div class="board-title-group">
-              <h2>🏆 Kết Quả Xổ Số Miền Bắc</h2>
+              <h2>Kết Quả Xổ Số Miền Bắc</h2>
               <div class="board-date-label" id="board-date-label">Kỳ quay: Đang tải...</div>
             </div>
             <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">
@@ -208,7 +174,7 @@
             </div>
             <div class="live-status-right">
               <span class="live-progress-badge" id="live-progress-badge">0/27 giải</span>
-              <span class="live-realtime-indicator" title="Cập nhật từng giây trực tiếp từ lồng cầu">⚡ Siêu Tốc</span>
+              <span class="live-realtime-indicator" title="Cập nhật từng giây trực tiếp từ lồng cầu">Siêu Tốc</span>
             </div>
           </div>
 
@@ -311,7 +277,7 @@
         <aside class="loto-board-card" id="section-loto">
           <header class="loto-header">
             <div>
-              <h2>📊 Bảng Đầu - Đuôi Lô Tô</h2>
+              <h2>Bảng Đầu - Đuôi Lô Tô</h2>
               <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Bấm số bất kỳ để xem hồ sơ lịch sử chi tiết</div>
             </div>
 
@@ -352,7 +318,7 @@
         <!-- Centered Spotlight Stage: 2 Big Clear Numbers -->
         <section class="predict-spotlight-stage" aria-label="Chốt 2 số khả thi nhất">
           <div class="predict-spotlight-head">
-            <div class="predict-spotlight-kicker">🔮 CHỐT 2 SỐ XSMB</div>
+            <div class="predict-spotlight-kicker">CHỐT 2 SỐ XSMB</div>
             <div class="predict-target-meta" id="predict-target-meta">Đang phân tích dữ liệu lịch sử...</div>
           </div>
 
@@ -364,7 +330,7 @@
             <!-- Rendered by predictor.js -->
           </div>
 
-          <p class="predict-click-hint">👆 Bấm vào từng số để xem chi tiết thông tin &amp; 7 tiêu chí phân tích</p>
+          <p class="predict-click-hint">Bấm vào từng số để xem chi tiết thông tin &amp; 7 tiêu chí phân tích</p>
 
           <!-- Compact Quick Actions -->
           <div class="predict-pair-summary" id="predict-pair-summary" aria-label="Thao tác nhanh với cặp số"></div>
@@ -372,10 +338,10 @@
           <!-- Compact Strategy Switcher -->
           <div class="predict-strategy-strip">
             <div class="predict-profile-bar" role="group" aria-label="Chọn chiến lược phân tích">
-              <button type="button" class="predict-profile-btn active" data-profile="balanced" aria-pressed="true">⚖️ Tổng hợp 7 tiêu chí</button>
-              <button type="button" class="predict-profile-btn" data-profile="cau_chay" aria-pressed="false">🔗 Cầu chạy &amp; Pascal</button>
-              <button type="button" class="predict-profile-btn" data-profile="bac_nho" aria-pressed="false">🧠 Bạc nhớ &amp; Lô rơi</button>
-              <button type="button" class="predict-profile-btn" data-profile="chu_ky" aria-pressed="false">📉 Hồi quy &amp; Chu kỳ</button>
+              <button type="button" class="predict-profile-btn active" data-profile="balanced" aria-pressed="true">Tổng hợp 7 tiêu chí</button>
+              <button type="button" class="predict-profile-btn" data-profile="cau_chay" aria-pressed="false">Cầu chạy &amp; Pascal</button>
+              <button type="button" class="predict-profile-btn" data-profile="bac_nho" aria-pressed="false">Bạc nhớ &amp; Lô rơi</button>
+              <button type="button" class="predict-profile-btn" data-profile="chu_ky" aria-pressed="false">Hồi quy &amp; Chu kỳ</button>
             </div>
             <p class="predict-profile-desc" id="predict-profile-desc"></p>
           </div>
@@ -384,7 +350,7 @@
         <!-- Secondary Deep Analytics (Collapsed by default to keep focus on the 2 numbers) -->
         <details class="predict-advanced-disclosure" id="predict-advanced-disclosure">
           <summary class="predict-advanced-summary">
-            <span>📊 Xem thêm phân tích chuyên sâu (Top 10, Cầu vị trí, Kiểm chứng Walk-Forward)</span>
+            <span>Xem thêm phân tích chuyên sâu (Top 10, Cầu vị trí, Kiểm chứng Walk-Forward)</span>
           </summary>
           <div class="predict-advanced-body">
 
@@ -392,7 +358,7 @@
             <section class="card-section" aria-labelledby="predict-top10-heading">
               <div class="stat-box-title">
                 <div>
-                  <h3 id="predict-top10-heading" style="font-size:1.08rem; font-weight:800;">📋 Bảng Xếp Hạng Top 10 Số Điểm Cao Nhất</h3>
+                  <h3 id="predict-top10-heading" style="font-size:1.08rem; font-weight:800;">Bảng Xếp Hạng Top 10 Số Điểm Cao Nhất</h3>
                   <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">
                     Xếp hạng theo điểm tổng hợp chuẩn hóa (Winsorized Z-score) từ 7 nhóm quy luật độc lập.
                   </div>
@@ -422,7 +388,7 @@
             <section class="card-section" aria-labelledby="predict-bridges-heading">
               <div class="stat-box-title">
                 <div>
-                  <h3 id="predict-bridges-heading" style="font-size:1.08rem; font-weight:800;">🔗 Cầu Vị Trí Đang Chạy Thông &amp; Cầu Pascal</h3>
+                  <h3 id="predict-bridges-heading" style="font-size:1.08rem; font-weight:800;">Cầu Vị Trí Đang Chạy Thông &amp; Cầu Pascal</h3>
                   <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">
                     Quét tự động toàn bộ 5.671 cặp vị trí trong 107 chữ số của 27 giải XSMB để phát hiện cầu đang ăn thông liên tiếp.
                   </div>
@@ -437,7 +403,7 @@
             <section class="card-section" aria-labelledby="predict-backtest-heading">
               <div class="bt-header-row">
                 <div>
-                  <h3 id="predict-backtest-heading" style="font-size:1.08rem; font-weight:800;">🧪 Kiểm Chứng Lịch Sử Walk-Forward (Không Rò Rỉ Dữ Liệu)</h3>
+                  <h3 id="predict-backtest-heading" style="font-size:1.08rem; font-weight:800;">Kiểm Chứng Lịch Sử Walk-Forward (Không Rò Rỉ Dữ Liệu)</h3>
                   <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">
                     Mô phỏng chọn đúng 2 số mỗi ngày chỉ bằng dữ liệu quá khứ, đối chiếu với xác suất ngẫu nhiên lý thuyết (42,05%).
                   </div>
@@ -456,7 +422,7 @@
 
             <!-- Research Methodology & Scientific Transparency Accordion -->
             <section class="card-section" aria-labelledby="predict-method-heading">
-              <h3 id="predict-method-heading" style="font-size:1.08rem; font-weight:800; margin-bottom:0.85rem;">📚 Nghiên Cứu Định Lượng &amp; Phương Pháp 7 Tiêu Chí</h3>
+              <h3 id="predict-method-heading" style="font-size:1.08rem; font-weight:800; margin-bottom:0.85rem;">Nghiên Cứu Định Lượng &amp; Phương Pháp 7 Tiêu Chí</h3>
               <div class="predict-accordion">
                 <details>
                   <summary>Chi tiết 7 nhóm quy luật chấm điểm tự động</summary>
@@ -485,7 +451,7 @@
                 </details>
               </div>
               <div class="predict-disclaimer-box" style="margin-top:0.85rem;">
-                <strong>⚠️ Lưu ý khoa học &amp; trách nhiệm:</strong> Xổ số kiến thiết miền Bắc là quá trình quay số ngẫu nhiên độc lập từng kỳ. Các cặp số gợi ý được tính hoàn toàn tự động từ dữ liệu thống kê quá khứ, <strong>chỉ mang tính chất nghiên cứu dữ liệu và tham khảo giải trí</strong>, tuyệt đối không đảm bảo kết quả trúng thưởng.
+                <strong>Lưu ý khoa học &amp; trách nhiệm:</strong> Xổ số kiến thiết miền Bắc là quá trình quay số ngẫu nhiên độc lập từng kỳ. Các cặp số gợi ý được tính hoàn toàn tự động từ dữ liệu thống kê quá khứ, <strong>chỉ mang tính chất nghiên cứu dữ liệu và tham khảo giải trí</strong>, tuyệt đối không đảm bảo kết quả trúng thưởng.
               </div>
             </section>
 
@@ -505,7 +471,7 @@
         <div class="notes-header-card">
           <div class="notes-title-area">
             <div class="notes-title-group">
-              <h2>📝 Sổ Ghi Số & Tiền</h2>
+              <h2>Sổ Ghi Số & Tiền</h2>
               <span class="notes-badge">Tự Động So KQ</span>
             </div>
             <p class="notes-subtitle">Ghi chép số cược mỗi ngày, tự đối chiếu 27 giải XSMB và tính lãi/lỗ chuẩn xác.</p>
@@ -513,24 +479,24 @@
 
           <div class="notes-top-actions">
             <button class="notes-btn btn-primary-gradient" id="btn-notes-auto-check" title="Dò tự động với bảng kết quả">
-              🔄 Dò KQ
+              Dò KQ
             </button>
             <button class="notes-btn btn-secondary-outline" id="btn-notes-copy-report" title="Sao chép báo cáo gửi Zalo">
-              📋 Zalo
+              Zalo
             </button>
             <button class="notes-btn btn-secondary-outline" id="btn-notes-settings-toggle" title="Cài đặt tỷ lệ cược">
-              ⚙️ Tỷ lệ
+              Tỷ lệ
             </button>
             <div class="notes-dropdown-wrapper">
               <button class="notes-btn btn-secondary-outline" id="btn-notes-more" title="Thao tác khác">
-                ⋯ Khác
+                Khác
               </button>
               <div class="notes-dropdown-menu" id="notes-dropdown-menu">
-                <button class="dropdown-item" id="btn-export-json">💾 Sao lưu (Backup)</button>
-                <button class="dropdown-item" id="btn-import-json">📥 Khôi phục (Restore)</button>
-                <button class="dropdown-item" id="btn-export-csv">📊 Xuất file Excel</button>
+                <button class="dropdown-item" id="btn-export-json">Sao lưu (Backup)</button>
+                <button class="dropdown-item" id="btn-import-json">Khôi phục (Restore)</button>
+                <button class="dropdown-item" id="btn-export-csv">Xuất file Excel</button>
                 <div class="dropdown-divider"></div>
-                <button class="dropdown-item text-danger" id="btn-clear-all-notes">🗑️ Xóa toàn bộ ghi chú</button>
+                <button class="dropdown-item text-danger" id="btn-clear-all-notes">Xóa toàn bộ ghi chú</button>
               </div>
             </div>
             <input type="file" id="file-import-input" accept=".json" style="display:none;">
@@ -540,7 +506,7 @@
         <!-- Collapsible Odds Settings Panel -->
         <div class="notes-settings-panel" id="notes-settings-panel" style="display:none;">
           <div class="settings-header-flex">
-            <h3>⚙️ Cài Đặt Tỷ Lệ Cược & Trả Thưởng</h3>
+            <h3>Cài Đặt Tỷ Lệ Cược & Trả Thưởng</h3>
             <span style="font-size:0.75rem; color:var(--text-muted);">Tùy chỉnh tỷ lệ theo nơi bạn chơi (Truyền thống / Online)</span>
           </div>
           <div class="settings-grid">
@@ -585,7 +551,7 @@
           <!-- Left Column: Add / Edit Note Form -->
           <aside class="notes-form-card">
             <div class="card-header-styled">
-              <h3 id="form-card-title">➕ Ghi Số</h3>
+              <h3 id="form-card-title">Ghi Số</h3>
               <span class="header-badge" id="form-mode-badge">Thêm mới</span>
             </div>
 
@@ -595,7 +561,7 @@
               <!-- Date Picker with Quick Date Chips -->
               <div class="form-group">
                 <label for="note-input-date" class="form-label">
-                  📅 Ngày chơi <span class="required">*</span>
+                  Ngày chơi <span class="required">*</span>
                 </label>
                 <div class="date-input-row">
                   <input type="date" id="note-input-date" class="form-input" required>
@@ -610,7 +576,7 @@
 
               <!-- Bet Type (Radio / Button Pills) -->
               <div class="form-group">
-                <label class="form-label">🎯 Loại cược <span class="required">*</span></label>
+                <label class="form-label">Loại cược <span class="required">*</span></label>
                 <div class="type-selector-grid">
                   <label class="type-pill">
                     <input type="radio" name="bet-type" value="lo" checked>
@@ -642,7 +608,7 @@
               <!-- Numbers Input -->
               <div class="form-group">
                 <label for="note-input-numbers" class="form-label">
-                  🔢 Con số <span class="required">*</span>
+                  Con số <span class="required">*</span>
                   <span class="form-hint" id="numbers-format-hint">vd: 68, 86</span>
                 </label>
                 <div class="number-input-wrapper">
@@ -652,9 +618,9 @@
                 <!-- Quick Number Helper Chips -->
                 <div class="number-helpers-row">
                   <span class="helper-label">Gợi ý:</span>
-                  <button type="button" class="mini-chip" id="btn-helper-reverse" title="Đảo lộn cặp">🔄 Lộn cặp</button>
-                  <button type="button" class="mini-chip" id="btn-helper-kep" title="Thêm dàn kép bằng">🎯 Dàn kép</button>
-                  <button type="button" class="mini-chip" id="btn-helper-clear">✕ Xóa</button>
+                  <button type="button" class="mini-chip" id="btn-helper-reverse" title="Đảo lộn cặp">Lộn cặp</button>
+                  <button type="button" class="mini-chip" id="btn-helper-kep" title="Thêm dàn kép bằng">Dàn kép</button>
+                  <button type="button" class="mini-chip" id="btn-helper-clear">Xóa</button>
                 </div>
 
                 <!-- Number preview tag badges -->
@@ -665,7 +631,7 @@
               <div class="form-group">
                 <div class="form-label-row">
                   <label for="note-input-amount" class="form-label">
-                    💰 Tiền / Điểm cược <span class="required">*</span>
+                    Tiền / Điểm cược <span class="required">*</span>
                   </label>
                   <div class="unit-toggle-group">
                     <button type="button" class="unit-btn active" data-unit="vnd">VNĐ</button>
@@ -686,7 +652,7 @@
               <!-- Note / Tag description -->
               <div class="form-group">
                 <label for="note-input-desc" class="form-label">
-                  📌 Ghi chú <span class="form-hint">(Tùy chọn)</span>
+                  Ghi chú <span class="form-hint">(Tùy chọn)</span>
                 </label>
                 <input type="text" id="note-input-desc" class="form-input" placeholder="Ví dụ: Nuôi 2/3, Cầu G7...">
               </div>
@@ -694,7 +660,7 @@
               <!-- Submit & Cancel Buttons -->
               <div class="form-actions-row">
                 <button type="button" class="btn-submit-note" id="btn-save-note">
-                  💾 Lưu Sổ
+                  Lưu Sổ
                 </button>
                 <button type="button" class="btn-cancel-edit" id="btn-cancel-edit" style="display:none;">
                   Hủy sửa
@@ -709,7 +675,7 @@
             <!-- Summary Dashboard (5 Metric Cards) -->
             <div class="notes-metrics-grid">
               <div class="metric-card metric-cost">
-                <div class="metric-icon">💳</div>
+                <div class="metric-icon"></div>
                 <div class="metric-info">
                   <span class="metric-label">Tiền vào</span>
                   <strong class="metric-value" id="metric-total-cost">0 đ</strong>
@@ -718,7 +684,7 @@
               </div>
 
               <div class="metric-card metric-potential">
-                <div class="metric-icon">🎯</div>
+                <div class="metric-icon"></div>
                 <div class="metric-info">
                   <span class="metric-label">Tạm tính</span>
                   <strong class="metric-value text-primary" id="metric-potential-win">0 đ</strong>
@@ -727,7 +693,7 @@
               </div>
 
               <div class="metric-card metric-win">
-                <div class="metric-icon">🏆</div>
+                <div class="metric-icon"></div>
                 <div class="metric-info">
                   <span class="metric-label">Thực tế</span>
                   <strong class="metric-value text-success" id="metric-total-win">0 đ</strong>
@@ -736,7 +702,7 @@
               </div>
 
               <div class="metric-card metric-pnl">
-                <div class="metric-icon">📈</div>
+                <div class="metric-icon"></div>
                 <div class="metric-info">
                   <span class="metric-label">Lợi nhuận</span>
                   <strong class="metric-value" id="metric-pnl">0 đ</strong>
@@ -745,7 +711,7 @@
               </div>
 
               <div class="metric-card metric-count">
-                <div class="metric-icon">📝</div>
+                <div class="metric-icon"></div>
                 <div class="metric-info">
                   <span class="metric-label">Số lượt</span>
                   <strong class="metric-value" id="metric-total-entries">0 mục</strong>
@@ -759,7 +725,7 @@
               <div class="toolbar-left">
                 <!-- Date Filter -->
                 <div class="filter-control">
-                  <label for="filter-date-select">📅 Ngày:</label>
+                  <label for="filter-date-select">Ngày:</label>
                   <select id="filter-date-select" class="toolbar-select">
                     <option value="all">Tất cả ngày</option>
                     <option value="today">Hôm nay</option>
@@ -773,7 +739,7 @@
 
                 <!-- Type Filter -->
                 <div class="filter-control">
-                  <label for="filter-type-select">🎯 Loại:</label>
+                  <label for="filter-type-select">Loại:</label>
                   <select id="filter-type-select" class="toolbar-select">
                     <option value="all">Tất cả loại</option>
                     <option value="lo">Lô</option>
@@ -786,12 +752,12 @@
 
                 <!-- Result Filter -->
                 <div class="filter-control">
-                  <label for="filter-result-select">🏆 KQ:</label>
+                  <label for="filter-result-select">KQ:</label>
                   <select id="filter-result-select" class="toolbar-select">
                     <option value="all">Tất cả KQ</option>
-                    <option value="win">Trúng 🌟</option>
-                    <option value="lose">Trượt ❌</option>
-                    <option value="pending">Chờ quay ⏳</option>
+                    <option value="win">Trúng </option>
+                    <option value="lose">Trượt </option>
+                    <option value="pending">Chờ quay </option>
                   </select>
                 </div>
               </div>
@@ -799,7 +765,7 @@
               <div class="toolbar-right">
                 <!-- Search by number or note -->
                 <div class="notes-search-box">
-                  <input type="text" id="notes-search-input" placeholder="🔍 Tìm số / ghi chú..." autocomplete="off">
+                  <input type="text" id="notes-search-input" placeholder="Tìm số / ghi chú..." autocomplete="off">
                 </div>
               </div>
             </div>
@@ -829,7 +795,6 @@
 
               <!-- Empty state -->
               <div class="notes-empty-state" id="notes-empty-state" style="display:none;">
-                <div class="empty-icon">📝</div>
                 <h4>Chưa có ghi chú nào</h4>
                 <p>Hãy thêm con số và số tiền cược vào form bên cạnh để bắt đầu theo dõi và tự động so sánh kết quả!</p>
               </div>
@@ -851,7 +816,7 @@
         <!-- Top 10 Lô Gan (Lâu Chưa Về) -->
         <section class="stat-box" id="box-lo-gan">
           <div class="stat-box-title">
-            <span>🔥 Top 10 Lô Gan (Lâu Chưa Về)</span>
+            <span>Top 10 Lô Gan (Lâu Chưa Về)</span>
             <span style="font-size:0.75rem; color:var(--ruby-400); font-weight:600;">Tính đến kỳ đang chọn</span>
           </div>
           <table class="stat-table" aria-label="Bảng top 10 lô gan">
@@ -872,7 +837,7 @@
         <!-- Top 10 Lô Về Nhiều (Tần suất 30 ngày) -->
         <section class="stat-box" id="box-lo-top">
           <div class="stat-box-title">
-            <span>⭐ Top 10 Lô Về Nhiều Nhất</span>
+            <span>Top 10 Lô Về Nhiều Nhất</span>
             <span style="font-size:0.75rem; color:var(--gold-400); font-weight:600;">30 kỳ gần nhất</span>
           </div>
           <table class="stat-table" aria-label="Bảng top 10 lô về nhiều">
@@ -895,7 +860,7 @@
       <section class="card-section" id="box-matrix-heatmap">
         <div class="stat-box-title">
           <div>
-            <h2 style="font-size:1.15rem; font-weight:800;">🌐 Ma Trận 100 Số (00 - 99 Heatmap)</h2>
+            <h2 style="font-size:1.15rem; font-weight:800;">Ma Trận 100 Số (00 - 99 Heatmap)</h2>
             <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">
               Màu sắc thể hiện tần suất xuất hiện trong 30 kỳ gần nhất. Ô viền vàng là số đã về trong kỳ này. Ô đỏ là 2 số cuối Giải Đặc Biệt.
             </div>
@@ -915,21 +880,20 @@
       <section class="card-section" id="section-history">
         <div class="history-header-flex">
           <div>
-            <h2 class="section-title">📜 Tra Cứu Lịch Sử Kết Quả XSMB</h2>
+            <h2 class="section-title">Tra Cứu Lịch Sử Kết Quả XSMB</h2>
             <p class="section-desc">Danh sách chi tiết kết quả xổ số miền Bắc qua các kỳ quay.</p>
           </div>
 
           <!-- History Controls Toolbar -->
           <div class="history-controls-toolbar">
             <div class="history-search-input-wrap">
-              <span>🔎</span>
-              <input type="text" id="history-filter-input" placeholder="Lọc ngày hoặc số lô (VD: 54)..." autocomplete="off">
-              <button id="history-filter-clear" class="btn-clear-search" style="display:none;" title="Xóa bộ lọc">✕</button>
+                            <input type="text" id="history-filter-input" placeholder="Lọc ngày hoặc số lô (VD: 54)..." autocomplete="off">
+              <button id="history-filter-clear" class="btn-clear-search" style="display:none;" title="Xóa bộ lọc">Xóa</button>
             </div>
 
             <div class="history-view-mode-toggle" id="history-view-toggle">
-              <button class="mode-toggle-btn active" id="btn-view-cards" data-mode="cards" title="Xem dạng thẻ (tối ưu cho điện thoại)">🗂️ Thẻ</button>
-              <button class="mode-toggle-btn" id="btn-view-table" data-mode="table" title="Xem dạng bảng đầy đủ">📊 Bảng</button>
+              <button class="mode-toggle-btn active" id="btn-view-cards" data-mode="cards" title="Xem dạng thẻ (tối ưu cho điện thoại)">Thẻ</button>
+              <button class="mode-toggle-btn" id="btn-view-table" data-mode="table" title="Xem dạng bảng đầy đủ">Bảng</button>
             </div>
           </div>
         </div>
@@ -965,8 +929,8 @@
         <div class="pagination-bar" id="history-pagination-bar">
           <div id="history-page-info">Trang 1 / 100 (1000 kỳ quay)</div>
           <div class="pagination-btns">
-            <button class="date-chip" id="history-prev-page">◀ Trang trước</button>
-            <button class="date-chip" id="history-next-page">Trang sau ▶</button>
+            <button class="date-chip" id="history-prev-page">Trang trước</button>
+            <button class="date-chip" id="history-next-page">Trang sau</button>
           </div>
         </div>
       </section>
@@ -992,23 +956,18 @@
   <!-- Fixed Mobile Bottom Navigation Bar -->
   <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button class="mobile-nav-item active" data-tab="board" onclick="switchTab('board')">
-      <span class="mobile-nav-icon">🎯</span>
       <span class="mobile-nav-label">Kết Quả</span>
     </button>
     <button class="mobile-nav-item" data-tab="predict" onclick="switchTab('predict')">
-      <span class="mobile-nav-icon">🔮</span>
       <span class="mobile-nav-label">Chốt 2 Số</span>
     </button>
     <button class="mobile-nav-item" data-tab="notes" onclick="switchTab('notes')">
-      <span class="mobile-nav-icon">📝</span>
       <span class="mobile-nav-label">Sổ Ghi Số</span>
     </button>
     <button class="mobile-nav-item" data-tab="stats" onclick="switchTab('stats')">
-      <span class="mobile-nav-icon">📊</span>
       <span class="mobile-nav-label">Thống Kê</span>
     </button>
     <button class="mobile-nav-item" data-tab="history" onclick="switchTab('history')">
-      <span class="mobile-nav-icon">📜</span>
       <span class="mobile-nav-label">Lịch Sử</span>
     </button>
   </nav>
@@ -1020,7 +979,7 @@
       <div class="predict-detail-header-actions">
         <div class="predict-detail-switcher" id="predict-detail-switcher" role="group" aria-label="Chuyển đổi giữa 2 số chốt"></div>
         <form method="dialog">
-          <button type="submit" class="loto-dialog-close-btn" value="close" aria-label="Đóng hộp thoại" autofocus>✕ Đóng</button>
+          <button type="submit" class="loto-dialog-close-btn" value="close" aria-label="Đóng hộp thoại" autofocus>Đóng</button>
         </form>
       </div>
     </header>
@@ -1037,15 +996,15 @@
       </div>
       <div class="loto-dialog-controls">
         <div class="loto-dialog-switcher" title="Nhập 2 số khác để chuyển nhanh">
-          <span>🔎 Số:</span>
+          <span>Số:</span>
           <input type="text" id="loto-dialog-quick-input" inputmode="numeric" maxlength="2" placeholder="00" autocomplete="off" aria-label="Chuyển nhanh sang số lô khác" autofocus>
           <button type="button" class="loto-dialog-go-btn" id="loto-dialog-quick-go">Xem</button>
         </div>
         <button type="button" class="board-action-btn" id="loto-dialog-send-note" title="Đưa số này vào Sổ Ghi Số & Tiền">
-          📝 Ghi số
+          Ghi số
         </button>
         <form method="dialog">
-          <button type="submit" class="loto-dialog-close-btn" value="close" aria-label="Đóng hộp thoại">✕ Đóng</button>
+          <button type="submit" class="loto-dialog-close-btn" value="close" aria-label="Đóng hộp thoại">Đóng</button>
         </form>
       </div>
     </header>
@@ -1055,11 +1014,11 @@
   </dialog>
 
   <!-- Scripts -->
-  <script src="js/sound.js?v=20261221_v11"></script>
-  <script src="js/lottery-data.js?v=20261221_v11"></script>
-  <script src="js/app.js?v=20261221_v11"></script>
-  <script src="js/bet-notes.js?v=20261221_v11"></script>
-  <script src="js/predictor.js?v=20261221_v11"></script>
-  <script src="js/number-inspector.js?v=20261221_v12"></script>
+  <script src="js/sound.js?v=20261223_v15"></script>
+  <script src="js/lottery-data.js?v=20261223_v15"></script>
+  <script src="js/app.js?v=20261223_v15"></script>
+  <script src="js/bet-notes.js?v=20261223_v15"></script>
+  <script src="js/predictor.js?v=20261223_v15"></script>
+  <script src="js/number-inspector.js?v=20261223_v15"></script>
 </body>
 </html>

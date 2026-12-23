@@ -1175,11 +1175,11 @@
     if (result.verification) {
       const v = result.verification;
       if (v.hitNumbersCount === 2) {
-        verifyPill = `<span class="predict-verify-pill is-win">🎯 Thực tế: Trúng cả 2 số (${v.totalNhay} nháy)</span>`;
+        verifyPill = `<span class="predict-verify-pill is-win">Thực tế: Trúng cả 2 số (${v.totalNhay} nháy)</span>`;
       } else if (v.hitNumbersCount === 1) {
-        verifyPill = `<span class="predict-verify-pill is-win">✅ Thực tế: Trúng 1 số (${v.totalNhay} nháy)</span>`;
+        verifyPill = `<span class="predict-verify-pill is-win">Thực tế: Trúng 1 số (${v.totalNhay} nháy)</span>`;
       } else {
-        verifyPill = `<span class="predict-verify-pill is-miss">❌ Thực tế: Chưa về</span>`;
+        verifyPill = `<span class="predict-verify-pill is-miss">Thực tế: Chưa về</span>`;
       }
     }
 
@@ -1187,7 +1187,7 @@
       <div class="home-predict-inner">
         <div class="home-predict-left">
           <div class="home-predict-eyebrow">
-            <span class="predict-tag-badge">🔮 Soi Cầu 7 Tiêu Chí</span>
+            <span class="predict-tag-badge">Soi Cầu 7 Tiêu Chí</span>
             <span class="home-predict-date">${labelText}</span>
             ${verifyPill}
           </div>
@@ -1211,10 +1211,10 @@
 
         <div class="home-predict-actions">
           <button type="button" class="board-action-btn predict-cta-btn" onclick="switchTab('predict')">
-            📊 Xem phân tích chi tiết →
+            Xem phân tích chi tiết →
           </button>
           <button type="button" class="board-action-btn" onclick="window.XSMBPredictor.sendTop2ToNotes()">
-            📝 Ghi 2 số này
+            Ghi 2 số này
           </button>
         </div>
       </div>
@@ -1228,7 +1228,7 @@
         ? `Dựa trên dữ liệu mới nhất đến <strong>${formatDateVNLocal(result.refDate)}</strong> (${result.historyCount} kỳ hoàn chỉnh)`
         : `Chế độ xem lại lịch sử: Chỉ dùng dữ liệu đến <strong>${formatDateVNLocal(result.refDate)}</strong> (không rò rỉ tương lai)`;
       targetBadge.innerHTML = `
-        <span>🎯 Kỳ dự đoán: <strong>${result.targetDowName}, ${formatDateVNLocal(result.targetDate)}</strong></span>
+        <span>Kỳ dự đoán: <strong>${result.targetDowName}, ${formatDateVNLocal(result.targetDate)}</strong></span>
         <span class="predict-meta-sep">•</span>
         <span>${modeNote}</span>
       `;
@@ -1254,7 +1254,7 @@
         const v = result.verification;
         const [p1, p2] = result.top2;
         const cls = v.hitNumbersCount > 0 ? 'is-win' : 'is-miss';
-        const icon = v.hitNumbersCount === 2 ? '🏆' : (v.hitNumbersCount === 1 ? '✅' : 'ℹ️');
+        const icon = '';
         const msg =
           v.hitNumbersCount === 2
             ? `TRÚNG CẢ 2 SỐ (${p1.num}: ${v.hits[0]} nháy, ${p2.num}: ${v.hits[1]} nháy — Tổng ${v.totalNhay} nháy)`
@@ -1265,8 +1265,8 @@
         verifyBanner.style.display = 'flex';
         verifyBanner.innerHTML = `
           <div>
-            <strong>${icon} Đối chiếu kết quả thực tế ngày ${formatDateVNLocal(v.date)}:</strong> ${msg}
-            ${v.hitSpecial ? ' <span class="predict-special-hit">👑 TRÚNG ĐỀ ĐẶC BIỆT!</span>' : ''}
+            <strong>Đối chiếu kết quả thực tế ngày ${formatDateVNLocal(v.date)}:</strong> ${msg}
+            ${v.hitSpecial ? ' <span class="predict-special-hit">TRÚNG ĐỀ ĐẶC BIỆT!</span>' : ''}
           </div>
           <button type="button" class="date-chip" onclick="jumpToDate('${v.date}')">Xem bảng ${formatDateVNLocal(v.date)}</button>
         `;
@@ -1284,7 +1284,7 @@
         const hitBadge =
           hitInfo !== null
             ? (hitInfo > 0
-                ? `<span class="spotlight-hit-badge win">✅ Về ${hitInfo} nháy</span>`
+                ? `<span class="spotlight-hit-badge win">Về ${hitInfo} nháy</span>`
                 : `<span class="spotlight-hit-badge miss">Chưa về</span>`)
             : '';
 
@@ -1296,7 +1296,7 @@
             onclick="window.XSMBPredictor.openPickDetail(${idx})"
             aria-label="Số chốt ${idx + 1}: ${item.num}. Bấm để xem chi tiết thông tin và 7 tiêu chí"
           >
-            <span class="spotlight-rank-label">${isFirst ? '🥇 Số #1' : '🥈 Số #2'}</span>
+            <span class="spotlight-rank-label">${isFirst ? 'Số #1' : 'Số #2'}</span>
             <span class="spotlight-big-number">${item.num}</span>
             ${hitBadge}
             <span class="spotlight-tap-cue">Xem tiêu chí →</span>
@@ -1317,10 +1317,10 @@
       pairSummaryEl.innerHTML = `
         <div class="pair-summary-actions">
           <button type="button" class="btn-primary predict-btn-sm" onclick="window.XSMBPredictor.sendTop2ToNotes()">
-            📝 Ghi 2 số vào Sổ Ghi
+            Ghi 2 số vào Sổ Ghi
           </button>
           <button type="button" class="board-action-btn" onclick="window.XSMBPredictor.copyTop2()">
-            📋 Sao chép chốt số
+            Sao chép chốt số
           </button>
         </div>
       `;
@@ -1361,7 +1361,7 @@
       const pascalHtml = `
         <div class="pascal-mini-card">
           <div class="pascal-mini-header">
-            <strong>🔺 Cầu Pascal (GĐB ${result.refSpecial} + G1 ${result.refP1})</strong>
+            <strong>Cầu Pascal (GĐB ${result.refSpecial} + G1 ${result.refP1})</strong>
             <span class="pascal-result-pill">${p1Str}${p1Str !== p2Str ? ' — ' + p2Str : ' (Kép)'}</span>
           </div>
           <div class="pascal-pyramid" aria-label="Tháp cộng Cầu Pascal">
@@ -1370,8 +1370,8 @@
             <div class="pascal-line final">${pascal.levels[pascal.levels.length - 1]}</div>
           </div>
           <div class="cam-summary-row">
-            <span>🚫 Đầu câm kỳ trước: <strong>${result.silentHeads.length ? result.silentHeads.join(', ') : 'Không có'}</strong></span>
-            <span>🚫 Đuôi câm kỳ trước: <strong>${result.silentTails.length ? result.silentTails.join(', ') : 'Không có'}</strong></span>
+            <span>Đầu câm kỳ trước: <strong>${result.silentHeads.length ? result.silentHeads.join(', ') : 'Không có'}</strong></span>
+            <span>Đuôi câm kỳ trước: <strong>${result.silentTails.length ? result.silentTails.join(', ') : 'Không có'}</strong></span>
           </div>
         </div>
       `;
@@ -1417,7 +1417,7 @@
     const hitBadge =
       hitInfo !== null
         ? (hitInfo > 0
-            ? `<span class="hero-hit-tag win">✅ Thực tế: Về ${hitInfo} nháy</span>`
+            ? `<span class="hero-hit-tag win">Thực tế: Về ${hitInfo} nháy</span>`
             : `<span class="hero-hit-tag miss">Thực tế: Chưa về</span>`)
         : '';
 
@@ -1463,7 +1463,7 @@
     const bridgesHtml = relatedBridges.length > 0
       ? `
         <div class="detail-section-block">
-          <div class="hero-sub-heading">🔗 Cầu vị trí đang ăn thông liên quan (${relatedBridges.length}):</div>
+          <div class="hero-sub-heading">Cầu vị trí đang ăn thông liên quan (${relatedBridges.length}):</div>
           <div class="detail-bridges-list">
             ${relatedBridges.slice(0, 4).map(b => `
               <div class="bridge-item-card">
@@ -1514,14 +1514,14 @@
         </div>
 
         <div class="detail-section-block">
-          <div class="hero-sub-heading">📌 Cơ sở thống kê nổi bật:</div>
+          <div class="hero-sub-heading">Cơ sở thống kê nổi bật:</div>
           <ul class="hero-reasons-list">
             ${item.reasons.map(r => `<li>${r}</li>`).join('')}
           </ul>
         </div>
 
         <div class="detail-section-block">
-          <div class="hero-sub-heading">📊 Điểm thành phần 7 tiêu chí:</div>
+          <div class="hero-sub-heading">Điểm thành phần 7 tiêu chí:</div>
           <div class="factor-bars-grid">${factorBarsHtml}</div>
         </div>
 
@@ -1529,10 +1529,10 @@
 
         <div class="detail-footer-actions">
           <button type="button" class="btn-primary predict-btn-sm" onclick="window.XSMBPredictor.sendSingleToNotes('${item.num}', ${item.score})">
-            📝 Ghi số ${item.num} vào Sổ Ghi
+            Ghi số ${item.num} vào Sổ Ghi
           </button>
           <button type="button" class="board-action-btn" onclick="window.XSMBPredictor.inspectFromDetail('${item.num}')">
-            📊 Xem toàn bộ hồ sơ lịch sử số ${item.num}
+            Xem toàn bộ hồ sơ lịch sử số ${item.num}
           </button>
         </div>
       `;
@@ -1583,7 +1583,7 @@
         descInput.value = `Chốt số 7 tiêu chí (${res.profile.shortName}): ${numStr} (${score}đ)`;
       }
       if (window.betNotesManager.showToast) {
-        window.betNotesManager.showToast(`📝 Đã điền sẵn số ${numStr} cho ngày ${formatDateVNLocal(res.targetDate)}!`, 'success');
+        window.betNotesManager.showToast(`Đã điền sẵn số ${numStr} cho ngày ${formatDateVNLocal(res.targetDate)}!`, 'success');
       }
     } else if (window.switchTab) {
       window.switchTab('notes');
@@ -1664,7 +1664,7 @@
       </div>
 
       <div class="bt-recent-section">
-        <div class="bt-recent-title">🗓️ Diễn biến đối chiếu 15 kỳ gần nhất (${bt.profileName}):</div>
+        <div class="bt-recent-title">Diễn biến đối chiếu 15 kỳ gần nhất (${bt.profileName}):</div>
         <div class="bt-recent-strip">
           ${bt.recentLog.map(row => {
             const hitCount = (row.hits[0] > 0 ? 1 : 0) + (row.hits[1] > 0 ? 1 : 0);
@@ -1675,7 +1675,7 @@
                 <span class="bt-day-picks">
                   <b class="${row.hits[0] > 0 ? 'hit' : ''}">${row.picks[0]}</b>-<b class="${row.hits[1] > 0 ? 'hit' : ''}">${row.picks[1]}</b>
                 </span>
-                <span class="bt-day-res">${hitCount === 2 ? '🎯 2/2' : (hitCount === 1 ? `✅ ${row.totalNhay}n` : '✕')}</span>
+                <span class="bt-day-res">${hitCount === 2 ? '2/2' : (hitCount === 1 ? `${row.totalNhay}n` : '-')}</span>
               </button>
             `;
           }).join('')}
@@ -1705,7 +1705,7 @@
         descInput.value = `Soi cầu 7 tiêu chí (${res.profile.shortName}): ${p1.num} (${p1.score}đ), ${p2.num} (${p2.score}đ)`;
       }
       if (window.betNotesManager.showToast) {
-        window.betNotesManager.showToast(`📝 Đã điền sẵn 2 số ${p1.num}, ${p2.num} cho ngày ${formatDateVNLocal(res.targetDate)}!`, 'success');
+        window.betNotesManager.showToast(`Đã điền sẵn 2 số ${p1.num}, ${p2.num} cho ngày ${formatDateVNLocal(res.targetDate)}!`, 'success');
       }
     } else if (window.switchTab) {
       window.switchTab('notes');
@@ -1717,17 +1717,17 @@
     if (!res) return;
     const [p1, p2] = res.top2;
     const text = [
-      `🔮 PHÂN TÍCH XSMB 7 TIÊU CHÍ — ${res.targetDowName} ${formatDateVNLocal(res.targetDate)}`,
-      `📊 Chế độ: ${res.profile.name} (${res.historyCount} kỳ)`,
-      `🥇 Số #1: ${p1.num} (${p1.score}/100đ) — ${p1.reasons[0]}`,
-      `🥈 Số #2: ${p2.num} (${p2.score}/100đ) — ${p2.reasons[0]}`,
-      `🔺 Cầu Pascal: ${pad2(res.pascal.n1)} - ${pad2(res.pascal.n2)}`,
-      `⚠️ Lưu ý: Số liệu thống kê tham khảo, XSMB quay ngẫu nhiên độc lập.`,
+      `PHÂN TÍCH XSMB 7 TIÊU CHÍ — ${res.targetDowName} ${formatDateVNLocal(res.targetDate)}`,
+      `Chế độ: ${res.profile.name} (${res.historyCount} kỳ)`,
+      `Số #1: ${p1.num} (${p1.score}/100đ) — ${p1.reasons[0]}`,
+      `Số #2: ${p2.num} (${p2.score}/100đ) — ${p2.reasons[0]}`,
+      `Cầu Pascal: ${pad2(res.pascal.n1)} - ${pad2(res.pascal.n2)}`,
+      `Lưu ý: Số liệu thống kê tham khảo, XSMB quay ngẫu nhiên độc lập.`,
     ].join('\n');
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        alert(`📋 Đã sao chép cặp số tham khảo ${p1.num} - ${p2.num}!`);
+        alert(`Đã sao chép cặp số tham khảo ${p1.num} - ${p2.num}!`);
       }).catch(() => {
         alert(text);
       });

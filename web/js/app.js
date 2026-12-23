@@ -293,7 +293,7 @@ function renderCurrentRecord() {
   let liveBadge = '';
   if (isDrawing) {
     const pCount = rec.prizes_count || (rec.loto ? rec.loto.length : 0);
-    liveBadge = ` • <span class="live-pulse-badge">🔴 ĐANG QUAY (${pCount}/27 giải)</span>`;
+    liveBadge = ` • <span class="live-pulse-badge">ĐANG QUAY (${pCount}/27 giải)</span>`;
   }
 
   if (dom.boardDateLabel) {
@@ -433,7 +433,7 @@ function renderLotoBoard(rec) {
 
     let pillsHtml = '';
     if (isCam) {
-      pillsHtml = `<span class="cam-badge">🚫 ${isHead ? 'Đầu câm' : 'Đuôi câm'}</span>`;
+      pillsHtml = `<span class="cam-badge">${isHead ? 'Đầu câm' : 'Đuôi câm'}</span>`;
     } else {
       // Sort matching numbers
       matching.sort((a, b) => a.other.localeCompare(b.other));
@@ -491,11 +491,11 @@ function renderDailyPairs(rec) {
   dom.pairsContainer.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; gap:1.25rem; font-size:0.85rem;">
       <div>
-        <strong style="color:var(--gold-400);">⭐ Lô Kép bằng:</strong> 
+        <strong style="color:var(--gold-400);">Lô Kép bằng:</strong> 
         ${kepBang.length > 0 ? kepBang.map(n => `<span class="loto-pill" style="margin:0 2px" onclick="highlightLotoNumber('${n}')">${n}</span>`).join(' ') : '<em style="color:var(--text-muted)">Không có</em>'}
       </div>
       <div>
-        <strong style="color:var(--cyan-400);">🔄 Cặp Lộn về cả đôi:</strong> 
+        <strong style="color:var(--cyan-400);">Cặp Lộn về cả đôi:</strong> 
         ${capLon.length > 0 ? capLon.map(p => `<span class="loto-pill" style="margin:0 2px">${p}</span>`).join(' ') : '<em style="color:var(--text-muted)">Không có</em>'}
       </div>
     </div>
@@ -668,7 +668,7 @@ function renderHistory() {
   if (dom.historyFilterStatus) {
     if (filterVal) {
       dom.historyFilterStatus.style.display = 'flex';
-      dom.historyFilterStatus.innerHTML = `<span>🎯 Đang lọc theo: <strong>"${filterVal}"</strong> — Tìm thấy <strong>${filtered.length}</strong> kỳ quay phù hợp.</span><button onclick="clearHistoryFilter()" style="background:none;border:none;color:var(--gold-400);cursor:pointer;font-weight:700;margin-left:0.5rem;">✕ Xóa lọc</button>`;
+      dom.historyFilterStatus.innerHTML = `<span>Đang lọc theo: <strong>"${filterVal}"</strong> — Tìm thấy <strong>${filtered.length}</strong> kỳ quay phù hợp.</span><button onclick="clearHistoryFilter()" style="background:none;border:none;color:var(--gold-400);cursor:pointer;font-weight:700;margin-left:0.5rem;">Xóa lọc</button>`;
     } else {
       dom.historyFilterStatus.style.display = 'none';
     }
@@ -742,7 +742,7 @@ function renderHistoryCard(rec, filterVal) {
           <span class="history-card-date-str">${formattedDate}</span>
         </div>
         <button class="history-card-action-btn" onclick="jumpToDate('${rec.date}')" title="Mở bảng kết quả 27 giải đầy đủ">
-          🎯 Mở bảng
+          Mở bảng
         </button>
       </div>
 
@@ -780,7 +780,7 @@ function renderHistoryCard(rec, filterVal) {
 
       <div class="history-card-footer">
         <span class="history-card-hint">Chạm số lô để xem hồ sơ lịch sử</span>
-        <button class="history-card-copy-btn" onclick="copySingleDateResult('${rec.date}')" title="Sao chép kết quả ngày này">📋 Sao chép</button>
+        <button class="history-card-copy-btn" onclick="copySingleDateResult('${rec.date}')" title="Sao chép kết quả ngày này">Sao chép</button>
       </div>
     </div>
   `;
@@ -790,9 +790,9 @@ function copySingleDateResult(dateStr) {
   const rec = state.records.find(r => r.date === dateStr);
   if (!rec) return;
   const sp2D = rec.special.slice(-2);
-  const text = `🎯 KẾT QUẢ XSMB - ${formatDateVN(rec.date)}\n👑 Giải Đặc Biệt: ${rec.special} (Lô 2 số: ${sp2D})\n🥇 Giải Nhất: ${rec.p1}\n⭐ Lô tô về: ${(rec.loto || []).join(', ')}\nXem chi tiết tại Hội đam mê số học DK!`;
+  const text = `KẾT QUẢ XSMB - ${formatDateVN(rec.date)}\nGiải Đặc Biệt: ${rec.special} (Lô 2 số: ${sp2D})\nGiải Nhất: ${rec.p1}\nLô tô về: ${(rec.loto || []).join(', ')}\nXem chi tiết tại Hội đam mê số học DK!`;
   navigator.clipboard.writeText(text).then(() => {
-    alert(`📋 Đã sao chép kết quả kỳ quay ngày ${formatDateVN(rec.date)}!`);
+    alert(`Đã sao chép kết quả kỳ quay ngày ${formatDateVN(rec.date)}!`);
   }).catch(() => {
     alert(`Kỳ quay ${formatDateVN(rec.date)}: GĐB ${rec.special}`);
   });
@@ -897,7 +897,7 @@ function toggleTheme() {
 
 function updateThemeIcon(theme) {
   if (dom.themeToggleBtn) {
-    dom.themeToggleBtn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+    dom.themeToggleBtn.textContent = theme === 'dark' ? 'Sáng' : 'Tối';
   }
 }
 
@@ -925,17 +925,17 @@ function copyResultFormatted() {
   if (!rec) return;
 
   const text = `
-🎯 KẾT QUẢ XỔ SỐ MIỀN BẮC (XSMB) - ${formatDateVN(rec.date)}
-👑 Giải Đặc Biệt: ${rec.special}
-🥇 Giải Nhất: ${rec.p1}
-🥈 Giải Nhì: ${rec.p2.join(' - ')}
-🥉 Giải Ba: ${rec.p3.slice(0, 3).join(' - ')} | ${rec.p3.slice(3).join(' - ')}
-🎖️ Giải Tư: ${rec.p4.join(' - ')}
-🎖️ Giải Năm: ${rec.p5.slice(0, 3).join(' - ')} | ${rec.p5.slice(3).join(' - ')}
-🎯 Giải Sáu: ${rec.p6.join(' - ')}
-🍀 Giải Bảy: ${rec.p7.join(' - ')}
+KẾT QUẢ XỔ SỐ MIỀN BẮC (XSMB) - ${formatDateVN(rec.date)}
+Giải Đặc Biệt: ${rec.special}
+Giải Nhất: ${rec.p1}
+Giải Nhì: ${rec.p2.join(' - ')}
+Giải Ba: ${rec.p3.slice(0, 3).join(' - ')} | ${rec.p3.slice(3).join(' - ')}
+Giải Tư: ${rec.p4.join(' - ')}
+Giải Năm: ${rec.p5.slice(0, 3).join(' - ')} | ${rec.p5.slice(3).join(' - ')}
+Giải Sáu: ${rec.p6.join(' - ')}
+Giải Bảy: ${rec.p7.join(' - ')}
 ---------------------------
-⭐ Lô tô 2 số cuối ĐB: ${rec.special.slice(-2)}
+Lô tô 2 số cuối ĐB: ${rec.special.slice(-2)}
 Xem chi tiết tại Hội đam mê số học DK!
   `.trim();
 
@@ -965,7 +965,7 @@ function bindEvents() {
   if (dom.soundToggleBtn) {
     dom.soundToggleBtn.addEventListener('click', () => {
       const isMuted = window.soundEngine.toggleMute();
-      dom.soundToggleBtn.innerHTML = isMuted ? '🔇' : '🔔';
+      dom.soundToggleBtn.textContent = isMuted ? 'Âm: Tắt' : 'Âm: Bật';
     });
   }
 
@@ -1558,20 +1558,20 @@ async function syncDataWithServer(isManual = false) {
         if (window.confetti) window.confetti.fire(60);
 
         if (isManual) {
-          alert(`🎉 Cập nhật thành công! Đã có kết quả mới nhất ngày ${formatDateVN(state.records[0].date)}.`);
+          alert(`Cập nhật thành công! Đã có kết quả mới nhất ngày ${formatDateVN(state.records[0].date)}.`);
         }
       } else {
         if (isManual) {
           const curDateStr = state.records[0] ? formatDateVN(state.records[0].date) : 'hôm nay';
           const curStatus = state.records[0] && state.records[0].status === 'drawing' ? ' (Đang mở thưởng)' : '';
-          alert(`✅ Dữ liệu trên bảng đã đồng bộ mới nhất: Kỳ quay ngày ${curDateStr}${curStatus}.`);
+          alert(`Dữ liệu trên bảng đã đồng bộ mới nhất: Kỳ quay ngày ${curDateStr}${curStatus}.`);
         }
       }
     } else {
       if (liveUpdated) {
-        if (isManual) alert('🎉 Đã cập nhật thành công kết quả mới nhất!');
+        if (isManual) alert('Đã cập nhật thành công kết quả mới nhất!');
       } else if (isManual) {
-        alert('ℹ️ Dữ liệu trên bảng đã là kết quả mới nhất.');
+        alert('ℹDữ liệu trên bảng đã là kết quả mới nhất.');
       }
     }
   } catch (err) {
